@@ -14,6 +14,7 @@ import Code from '@/Code'
 export default function LanguagePage({ lang: id }) {
   const lang = getLanguage(id)
   const intro = intros[id] || {}
+  const related = intro.related && getLanguage(intro.related.lang)
   const source = sources[id]
   const cart = cartList.find((c) => c.lang === id && c.name === 'simple')
 
@@ -27,6 +28,12 @@ export default function LanguagePage({ lang: id }) {
   return (
     <>
       {intro.blurb && <Callout emoji={intro.emoji}>{intro.blurb}</Callout>}
+
+      {related && (
+        <p>
+          {intro.related.text} <a href={`/null0/languages/${related.id}`}>See {related.title}</a>.
+        </p>
+      )}
 
       <ul>
         <li>
@@ -50,7 +57,7 @@ export default function LanguagePage({ lang: id }) {
           </a>
           {lang.reference ? ' (a reference list to copy from)' : lang.kind === 'interpreted' ? ' (editor definitions - the runtime provides the API itself)' : ' (baked into the docker image for you)'}
         </li>
-        <li>WASI is available, so ordinary file and stdio calls work.</li>
+        {!intro.noWasi && <li>WASI is available, so ordinary file and stdio calls work.</li>}
         <li>
           <a href={`/null0/gallery#${lang.id}`}>See carts made with {lang.title}</a>
         </li>
@@ -103,10 +110,11 @@ export default function LanguagePage({ lang: id }) {
   )
 }
 
-// the notes are written as markdown-ish prose with `code` spans in them
+// the notes are written as markdown-ish prose with `code` spans and links in them
 function inlineCode(s) {
   return s
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\[([^\]]+)\]\((https:[^)"]+)\)/g, '<a target="_new" href="$2">$1</a>')
 }

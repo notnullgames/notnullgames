@@ -1,6 +1,6 @@
 {
   "api": {
-    "version": "0.0.14",
+    "version": "0.0.24",
     "scalars": {
       "void": {
         "description": "This function does not return anything.",
@@ -673,7 +673,7 @@
         "description": "the height of the screen (in pixels)"
       },
       "NULL0_VERSION": {
-        "value": "0.0.14",
+        "value": "0.0.24",
         "type": "string",
         "description": "The current tagged version of null0 engine"
       }
@@ -2180,7 +2180,6 @@
         ],
         "registry": "ghcr.io/notnullgames",
         "imageRef": "ghcr.io/notnullgames/null0-cart-c:latest",
-        "base": null,
         "decls": {
           "color_tint": "extern Color* color_tint(Color color, Color tint);",
           "color_fade": "extern Color* color_fade(Color color, f32 alpha);",
@@ -2355,7 +2354,6 @@
         ],
         "registry": "ghcr.io/notnullgames",
         "imageRef": "ghcr.io/notnullgames/null0-cart-rust:latest",
-        "base": null,
         "decls": {
           "color_tint": "pub fn color_tint(color: Color, tint: Color) -> *const Color;",
           "color_fade": "pub fn color_fade(color: Color, alpha: f32) -> *const Color;",
@@ -2531,7 +2529,6 @@
         ],
         "registry": "ghcr.io/notnullgames",
         "imageRef": "ghcr.io/notnullgames/null0-cart-zig:latest",
-        "base": null,
         "decls": {
           "color_tint": "pub extern \"null0\" fn color_tint(color: Color, tint: Color) *Color;",
           "color_fade": "pub extern \"null0\" fn color_fade(color: Color, alpha: f32) *Color;",
@@ -2707,7 +2704,6 @@
         ],
         "registry": "ghcr.io/notnullgames",
         "imageRef": "ghcr.io/notnullgames/null0-cart-go:latest",
-        "base": null,
         "decls": {
           "color_tint": "func ColorTint(color Color, tint Color) Color",
           "color_fade": "func ColorFade(color Color, alpha float32) Color",
@@ -2876,7 +2872,6 @@
         "highlight": "nim",
         "callback": "proc load*() {.wasm.} =",
         "toolchain": "nim + wasi-sdk clang",
-        "base": "c",
         "notes": [
           "`import null0`."
         ],
@@ -3051,7 +3046,6 @@
         "highlight": "lua",
         "callback": "local function load() <cexport'load'> end",
         "toolchain": "nelua + wasi-sdk clang",
-        "base": "c",
         "notes": [
           "`require 'null0'`. Nelua compiles to C, so it needs null0.h alongside null0.nelua."
         ],
@@ -3226,12 +3220,12 @@
         "callback": "export function load(): void {}",
         "toolchain": "asc",
         "notes": [
-          "Import what you use: `import { clear, draw_circle, BLUE } from './null0'`.",
+          "Import what you use: `import { clear, draw_circle, BLUE } from 'null0.ts'` - that exact specifier, not a relative path.",
+          "Functions taking text take a plain `string`; the pointer conversion is done for you (the raw `*_ptr` imports are exported too, if you want them).",
           "Built with `--runtime stub`, so there is no GC - treat allocations as permanent."
         ],
         "registry": "ghcr.io/notnullgames",
         "imageRef": "ghcr.io/notnullgames/null0-cart-assemblyscript:latest",
-        "base": null,
         "decls": {
           "color_tint": "export declare function color_tint(color: Color, tint: Color): Color;",
           "color_fade": "export declare function color_fade(color: Color, alpha: f32): Color;",
@@ -3258,9 +3252,9 @@
           "draw_image_rotated": "export declare function draw_image_rotated(src: u32, posX: i32, posY: i32, degrees: f32, offsetX: f32, offsetY: f32, filter: ImageFilter): void;",
           "draw_image_flipped": "export declare function draw_image_flipped(src: u32, posX: i32, posY: i32, flipHorizontal: bool, flipVertical: bool, flipDiagonal: bool): void;",
           "draw_image_scaled": "export declare function draw_image_scaled(src: u32, posX: i32, posY: i32, scaleX: f32, scaleY: f32, offsetX: f32, offsetY: f32, filter: ImageFilter): void;",
-          "draw_text": "export declare function draw_text(font: u32, text: usize, posX: i32, posY: i32, color: Color): void;",
-          "save_image": "export declare function save_image(image: u32, filename: usize): void;",
-          "load_image": "export declare function load_image(filename: usize): u32;",
+          "draw_text": "export declare function draw_text_ptr(font: u32, text: usize, posX: i32, posY: i32, color: Color): void;",
+          "save_image": "export declare function save_image_ptr(image: u32, filename: usize): void;",
+          "load_image": "export declare function load_image_ptr(filename: usize): u32;",
           "image_resize": "export declare function image_resize(image: u32, newWidth: i32, newHeight: i32, filter: ImageFilter): u32;",
           "image_scale": "export declare function image_scale(image: u32, scaleX: f32, scaleY: f32, filter: ImageFilter): u32;",
           "image_color_replace": "export declare function image_color_replace(image: u32, color: Color, replace: Color): void;",
@@ -3268,13 +3262,13 @@
           "image_color_fade": "export declare function image_color_fade(image: u32, alpha: f32): void;",
           "font_copy": "export declare function font_copy(font: u32): u32;",
           "font_scale": "export declare function font_scale(font: u32, scaleX: f32, scaleY: f32, filter: ImageFilter): u32;",
-          "load_font_bmf": "export declare function load_font_bmf(filename: usize, characters: usize): u32;",
-          "load_font_bmf_from_image": "export declare function load_font_bmf_from_image(image: u32, characters: usize): u32;",
-          "measure_text": "export declare function measure_text(font: u32, text: usize, textLength: i32): Dimensions;",
+          "load_font_bmf": "export declare function load_font_bmf_ptr(filename: usize, characters: usize): u32;",
+          "load_font_bmf_from_image": "export declare function load_font_bmf_from_image_ptr(image: u32, characters: usize): u32;",
+          "measure_text": "export declare function measure_text_ptr(font: u32, text: usize, textLength: i32): Dimensions;",
           "measure_image": "export declare function measure_image(image: u32): Dimensions;",
-          "load_font_tty": "export declare function load_font_tty(filename: usize, glyphWidth: i32, glyphHeight: i32, characters: usize): u32;",
-          "load_font_tty_from_image": "export declare function load_font_tty_from_image(image: u32, glyphWidth: i32, glyphHeight: i32, characters: usize): u32;",
-          "load_font_ttf": "export declare function load_font_ttf(filename: usize, fontSize: i32): u32;",
+          "load_font_tty": "export declare function load_font_tty_ptr(filename: usize, glyphWidth: i32, glyphHeight: i32, characters: usize): u32;",
+          "load_font_tty_from_image": "export declare function load_font_tty_from_image_ptr(image: u32, glyphWidth: i32, glyphHeight: i32, characters: usize): u32;",
+          "load_font_ttf": "export declare function load_font_ttf_ptr(filename: usize, fontSize: i32): u32;",
           "image_color_invert": "export declare function image_color_invert(image: u32): void;",
           "image_alpha_border": "export declare function image_alpha_border(image: u32, threshold: f32): Rectangle;",
           "image_crop": "export declare function image_crop(image: u32, x: i32, y: i32, width: i32, height: i32): void;",
@@ -3301,7 +3295,7 @@
           "draw_image_rotated_on_image": "export declare function draw_image_rotated_on_image(destination: u32, src: u32, posX: i32, posY: i32, degrees: f32, offsetX: f32, offsetY: f32, filter: ImageFilter): void;",
           "draw_image_flipped_on_image": "export declare function draw_image_flipped_on_image(destination: u32, src: u32, posX: i32, posY: i32, flipHorizontal: bool, flipVertical: bool, flipDiagonal: bool): void;",
           "draw_image_scaled_on_image": "export declare function draw_image_scaled_on_image(destination: u32, src: u32, posX: i32, posY: i32, scaleX: f32, scaleY: f32, offsetX: f32, offsetY: f32, filter: ImageFilter): void;",
-          "draw_text_on_image": "export declare function draw_text_on_image(destination: u32, font: u32, text: usize, posX: i32, posY: i32, color: Color): void;",
+          "draw_text_on_image": "export declare function draw_text_on_image_ptr(destination: u32, font: u32, text: usize, posX: i32, posY: i32, color: Color): void;",
           "draw_rectangle_outline": "export declare function draw_rectangle_outline(posX: i32, posY: i32, width: i32, height: i32, thickness: i32, color: Color): void;",
           "draw_triangle_outline": "export declare function draw_triangle_outline(x1: i32, y1: i32, x2: i32, y2: i32, x3: i32, y3: i32, thickness: i32, color: Color): void;",
           "draw_ellipse_outline": "export declare function draw_ellipse_outline(centerX: i32, centerY: i32, radiusX: i32, radiusY: i32, thickness: i32, color: Color): void;",
@@ -3315,12 +3309,12 @@
           "draw_circle_outline_on_image": "export declare function draw_circle_outline_on_image(destination: u32, centerX: i32, centerY: i32, radius: i32, thickness: i32, color: Color): void;",
           "draw_polygon_outline_on_image": "export declare function draw_polygon_outline_on_image(destination: u32, points: usize, numPoints: i32, thickness: i32, color: Color): void;",
           "draw_rectangle_rounded_outline_on_image": "export declare function draw_rectangle_rounded_outline_on_image(destination: u32, x: i32, y: i32, width: i32, height: i32, cornerRadius: i32, thickness: i32, color: Color): void;",
-          "gui_begin_window": "export declare function gui_begin_window(title: usize, rect: Rectangle): bool;",
+          "gui_begin_window": "export declare function gui_begin_window_ptr(title: usize, rect: Rectangle): bool;",
           "gui_end_window": "export declare function gui_end_window(): void;",
-          "gui_button": "export declare function gui_button(label: usize): bool;",
-          "gui_label": "export declare function gui_label(text: usize): void;",
-          "gui_text": "export declare function gui_text(text: usize): void;",
-          "gui_checkbox": "export declare function gui_checkbox(label: usize, state: bool): bool;",
+          "gui_button": "export declare function gui_button_ptr(label: usize): bool;",
+          "gui_label": "export declare function gui_label_ptr(text: usize): void;",
+          "gui_text": "export declare function gui_text_ptr(text: usize): void;",
+          "gui_checkbox": "export declare function gui_checkbox_ptr(label: usize, state: bool): bool;",
           "gui_slider": "export declare function gui_slider(value: f32, low: f32, high: f32): f32;",
           "gui_layout_row": "export declare function gui_layout_row(widths: usize, numWidths: i32, height: i32): void;",
           "gui_end": "export declare function gui_end(): void;",
@@ -3337,19 +3331,19 @@
           "mouse_button_down": "export declare function mouse_button_down(button: MouseButton): bool;",
           "mouse_button_released": "export declare function mouse_button_released(button: MouseButton): bool;",
           "mouse_button_up": "export declare function mouse_button_up(button: MouseButton): bool;",
-          "load_sound": "export declare function load_sound(filename: usize): u32;",
+          "load_sound": "export declare function load_sound_ptr(filename: usize): u32;",
           "play_sound": "export declare function play_sound(sound: u32, loop: bool): void;",
           "stop_sound": "export declare function stop_sound(sound: u32): void;",
           "unload_sound": "export declare function unload_sound(sound: u32): void;",
-          "tts_sound": "export declare function tts_sound(text: usize, phonetic: bool, pitch: i32, speed: i32, throat: i32, mouth: i32, sing: bool): u32;",
+          "tts_sound": "export declare function tts_sound_ptr(text: usize, phonetic: bool, pitch: i32, speed: i32, throat: i32, mouth: i32, sing: bool): u32;",
           "sfx_sound": "export declare function sfx_sound(params: SfxParams): u32;",
           "sfx_generate": "export declare function sfx_generate(type: SfxPresetType): SfxParams;",
-          "load_tilemap": "export declare function load_tilemap(filename: usize): u32;",
+          "load_tilemap": "export declare function load_tilemap_ptr(filename: usize): u32;",
           "unload_tilemap": "export declare function unload_tilemap(tilemap: u32): void;",
           "tile_update": "export declare function tile_update(tilemap: u32, deltaTime: f32): void;",
           "tile_map_size": "export declare function tile_map_size(tilemap: u32): Dimensions;",
           "tile_tile_size": "export declare function tile_tile_size(tilemap: u32): Dimensions;",
-          "tile_map_prop": "export declare function tile_map_prop(tilemap: u32, name: usize): TilemapProp;",
+          "tile_map_prop": "export declare function tile_map_prop_ptr(tilemap: u32, name: usize): TilemapProp;",
           "tile_map_prop_count": "export declare function tile_map_prop_count(tilemap: u32): i32;",
           "tile_map_prop_at": "export declare function tile_map_prop_at(tilemap: u32, index: i32): TilemapProp;",
           "tile_draw": "export declare function tile_draw(tilemap: u32, posX: i32, posY: i32): void;",
@@ -3357,12 +3351,12 @@
           "tile_draw_on_image": "export declare function tile_draw_on_image(dst: u32, tilemap: u32, posX: i32, posY: i32): void;",
           "tilemap_image": "export declare function tilemap_image(tilemap: u32): u32;",
           "tile_layer_count": "export declare function tile_layer_count(tilemap: u32): i32;",
-          "tile_layer_index": "export declare function tile_layer_index(tilemap: u32, name: usize): i32;",
-          "tile_layer_name": "export declare function tile_layer_name(tilemap: u32, layer: i32): usize;",
+          "tile_layer_index": "export declare function tile_layer_index_ptr(tilemap: u32, name: usize): i32;",
+          "tile_layer_name": "export declare function tile_layer_name_ptr(tilemap: u32, layer: i32): usize;",
           "tile_layer_type": "export declare function tile_layer_type(tilemap: u32, layer: i32): TileLayerKind;",
           "tile_layer_size": "export declare function tile_layer_size(tilemap: u32, layer: i32): Dimensions;",
           "tile_layer_visible": "export declare function tile_layer_visible(tilemap: u32, layer: i32): bool;",
-          "tile_layer_prop": "export declare function tile_layer_prop(tilemap: u32, layer: i32, name: usize): TilemapProp;",
+          "tile_layer_prop": "export declare function tile_layer_prop_ptr(tilemap: u32, layer: i32, name: usize): TilemapProp;",
           "tile_layer_prop_count": "export declare function tile_layer_prop_count(tilemap: u32, layer: i32): i32;",
           "tile_layer_prop_at": "export declare function tile_layer_prop_at(tilemap: u32, layer: i32, index: i32): TilemapProp;",
           "tile_draw_layer": "export declare function tile_draw_layer(tilemap: u32, layer: i32, posX: i32, posY: i32): void;",
@@ -3373,13 +3367,13 @@
           "tile_set_tile": "export declare function tile_set_tile(tilemap: u32, layer: i32, column: i32, row: i32, gid: i32): void;",
           "tile_draw_tile": "export declare function tile_draw_tile(tilemap: u32, gid: i32, posX: i32, posY: i32): void;",
           "tile_image": "export declare function tile_image(tilemap: u32, gid: i32): u32;",
-          "tile_gid_prop": "export declare function tile_gid_prop(tilemap: u32, gid: i32, name: usize): TilemapProp;",
+          "tile_gid_prop": "export declare function tile_gid_prop_ptr(tilemap: u32, gid: i32, name: usize): TilemapProp;",
           "tile_gid_prop_count": "export declare function tile_gid_prop_count(tilemap: u32, gid: i32): i32;",
           "tile_gid_prop_at": "export declare function tile_gid_prop_at(tilemap: u32, gid: i32, index: i32): TilemapProp;",
           "tile_object_count": "export declare function tile_object_count(tilemap: u32, layer: i32): i32;",
           "tile_object": "export declare function tile_object(tilemap: u32, layer: i32, index: i32): TilemapObject;",
-          "tile_object_index": "export declare function tile_object_index(tilemap: u32, layer: i32, name: usize): i32;",
-          "tile_object_prop": "export declare function tile_object_prop(tilemap: u32, layer: i32, index: i32, name: usize): TilemapProp;",
+          "tile_object_index": "export declare function tile_object_index_ptr(tilemap: u32, layer: i32, name: usize): i32;",
+          "tile_object_prop": "export declare function tile_object_prop_ptr(tilemap: u32, layer: i32, index: i32, name: usize): TilemapProp;",
           "tile_object_prop_count": "export declare function tile_object_prop_count(tilemap: u32, layer: i32, index: i32): i32;",
           "tile_object_prop_at": "export declare function tile_object_prop_at(tilemap: u32, layer: i32, index: i32, propIndex: i32): TilemapProp;",
           "current_time": "export declare function current_time(): u64;",
@@ -3405,7 +3399,6 @@
         ],
         "registry": "ghcr.io/notnullgames",
         "imageRef": "ghcr.io/notnullgames/null0-cart-odin:latest",
-        "base": null,
         "decls": {
           "color_tint": "color_tint :: proc(color: Color, tint: Color) -> ^Color ---",
           "color_fade": "color_fade :: proc(color: Color, alpha: f32) -> ^Color ---",
@@ -3574,12 +3567,12 @@
         "highlight": "c",
         "callback": "fn void load() @export(\"load\") {}",
         "toolchain": "c3c",
+        "amd64Only": true,
         "notes": [
           "`module main` plus `import null0`."
         ],
         "registry": "ghcr.io/notnullgames",
         "imageRef": "ghcr.io/notnullgames/null0-cart-c3:latest",
-        "base": null,
         "decls": {
           "color_tint": "extern fn Color* color_tint(Color color, Color tint) @wasm(\"null0\", \"color_tint\");",
           "color_fade": "extern fn Color* color_fade(Color color, float alpha) @wasm(\"null0\", \"color_fade\");",
@@ -3753,7 +3746,6 @@
         ],
         "registry": "ghcr.io/notnullgames",
         "imageRef": "ghcr.io/notnullgames/null0-cart-d:latest",
-        "base": null,
         "decls": {
           "color_tint": "extern(C) Color* color_tint(Color color, Color tint);",
           "color_fade": "extern(C) Color* color_fade(Color color, float alpha);",
@@ -3924,11 +3916,11 @@
         "entry": "main :: () {}",
         "toolchain": "onyx",
         "notes": [
-          "`#load \"null0.onyx\"`, and keep an empty `main` around."
+          "`#load \"null0.onyx\"`, and keep an empty `main` around.",
+          "Text takes a `u32` pointer, not a `str` - onyx cannot alias a foreign import name, so wrap literals with `cstr(\"...\")` from the bindings."
         ],
         "registry": "ghcr.io/notnullgames",
         "imageRef": "ghcr.io/notnullgames/null0-cart-onyx:latest",
-        "base": null,
         "decls": {
           "color_tint": "color_tint :: (color: Color, tint: Color) -> u32 ---",
           "color_fade": "color_fade :: (color: Color, alpha: f32) -> u32 ---",
@@ -4105,7 +4097,6 @@
         ],
         "registry": "ghcr.io/notnullgames",
         "imageRef": "ghcr.io/notnullgames/null0-cart-grain:latest",
-        "base": null,
         "decls": {
           "color_tint": "provide foreign wasm color_tint: (WasmI32, WasmI32) => WasmI32 from \"null0\"",
           "color_fade": "provide foreign wasm color_fade: (WasmI32, WasmF32) => WasmI32 from \"null0\"",
@@ -4281,7 +4272,6 @@
         ],
         "registry": "ghcr.io/notnullgames",
         "imageRef": "ghcr.io/notnullgames/null0-cart-haxe:latest",
-        "base": null,
         "decls": {
           "color_tint": "public static function colorTint(color:Color, tint:Color):Color",
           "color_fade": "public static function colorFade(color:Color, alpha:Single):Color",
@@ -4456,7 +4446,6 @@
         ],
         "registry": "ghcr.io/notnullgames",
         "imageRef": "ghcr.io/notnullgames/null0-cart-haskell:latest",
-        "base": null,
         "decls": {
           "color_tint": "colorTint :: Color -> Color -> IO Color",
           "color_fade": "colorFade :: Color -> CFloat -> IO Color",
@@ -4631,7 +4620,6 @@
         ],
         "registry": "ghcr.io/notnullgames",
         "imageRef": "ghcr.io/notnullgames/null0-cart-zenc:latest",
-        "base": null,
         "decls": {
           "color_tint": "extern Color* color_tint(Color color, Color tint);",
           "color_fade": "extern Color* color_fade(Color color, f32 alpha);",
@@ -4803,11 +4791,11 @@
         "amd64Only": true,
         "reference": true,
         "notes": [
-          "Jik's types don't line up with the null0 ABI, so null0.jik is a set of `extern` declarations and C wrappers to copy into your cart's `@embed` block."
+          "Jik's types don't line up with the null0 ABI, so null0.jik is a set of `extern` declarations and C wrappers to copy into your cart's `@embed` block.",
+          "Jik has no string type at all, so the 25 functions taking text cannot be declared - keep the literal inside the C wrapper."
         ],
         "registry": "ghcr.io/notnullgames",
         "imageRef": "ghcr.io/notnullgames/null0-cart-jik:latest",
-        "base": null,
         "decls": {
           "clear": "extern func clear as clear(color: int) -> void",
           "color_tint": "extern func color_tint as color_tint(color: int, tint: int) -> int",
@@ -4834,9 +4822,6 @@
           "draw_image_rotated": "extern func draw_image_rotated as draw_image_rotated(src: Image, posX: int, posY: int, degrees: double, offsetX: double, offsetY: double, filter: int) -> void",
           "draw_image_flipped": "extern func draw_image_flipped as draw_image_flipped(src: Image, posX: int, posY: int, flipHorizontal: bool, flipVertical: bool, flipDiagonal: bool) -> void",
           "draw_image_scaled": "extern func draw_image_scaled as draw_image_scaled(src: Image, posX: int, posY: int, scaleX: double, scaleY: double, offsetX: double, offsetY: double, filter: int) -> void",
-          "draw_text": "extern func draw_text as draw_text(font: Font, text: *char, posX: int, posY: int, color: int) -> void",
-          "save_image": "extern func save_image as save_image(image: Image, filename: *char) -> void",
-          "load_image": "extern func load_image as load_image(filename: *char) -> Image",
           "image_resize": "extern func image_resize as image_resize(image: Image, newWidth: int, newHeight: int, filter: int) -> Image",
           "image_scale": "extern func image_scale as image_scale(image: Image, scaleX: double, scaleY: double, filter: int) -> Image",
           "image_color_replace": "extern func image_color_replace as image_color_replace(image: Image, color: int, replace: int) -> void",
@@ -4844,13 +4829,7 @@
           "image_color_fade": "extern func image_color_fade as image_color_fade(image: Image, alpha: double) -> void",
           "font_copy": "extern func font_copy as font_copy(font: Font) -> Font",
           "font_scale": "extern func font_scale as font_scale(font: Font, scaleX: double, scaleY: double, filter: int) -> Font",
-          "load_font_bmf": "extern func load_font_bmf as load_font_bmf(filename: *char, characters: *char) -> Font",
-          "load_font_bmf_from_image": "extern func load_font_bmf_from_image as load_font_bmf_from_image(image: Image, characters: *char) -> Font",
-          "measure_text": "extern func measure_text as measure_text(font: Font, text: *char, textLength: int) -> int",
           "measure_image": "extern func measure_image as measure_image(image: Image) -> int",
-          "load_font_tty": "extern func load_font_tty as load_font_tty(filename: *char, glyphWidth: int, glyphHeight: int, characters: *char) -> Font",
-          "load_font_tty_from_image": "extern func load_font_tty_from_image as load_font_tty_from_image(image: Image, glyphWidth: int, glyphHeight: int, characters: *char) -> Font",
-          "load_font_ttf": "extern func load_font_ttf as load_font_ttf(filename: *char, fontSize: int) -> Font",
           "image_color_invert": "extern func image_color_invert as image_color_invert(image: Image) -> void",
           "image_alpha_border": "extern func image_alpha_border as image_alpha_border(image: Image, threshold: double) -> int",
           "image_crop": "extern func image_crop as image_crop(image: Image, x: int, y: int, width: int, height: int) -> void",
@@ -4877,7 +4856,6 @@
           "draw_image_rotated_on_image": "extern func draw_image_rotated_on_image as draw_image_rotated_on_image(destination: Image, src: Image, posX: int, posY: int, degrees: double, offsetX: double, offsetY: double, filter: int) -> void",
           "draw_image_flipped_on_image": "extern func draw_image_flipped_on_image as draw_image_flipped_on_image(destination: Image, src: Image, posX: int, posY: int, flipHorizontal: bool, flipVertical: bool, flipDiagonal: bool) -> void",
           "draw_image_scaled_on_image": "extern func draw_image_scaled_on_image as draw_image_scaled_on_image(destination: Image, src: Image, posX: int, posY: int, scaleX: double, scaleY: double, offsetX: double, offsetY: double, filter: int) -> void",
-          "draw_text_on_image": "extern func draw_text_on_image as draw_text_on_image(destination: Image, font: Font, text: *char, posX: int, posY: int, color: int) -> void",
           "draw_rectangle_outline": "extern func draw_rectangle_outline as draw_rectangle_outline(posX: int, posY: int, width: int, height: int, thickness: int, color: int) -> void",
           "draw_triangle_outline": "extern func draw_triangle_outline as draw_triangle_outline(x1: int, y1: int, x2: int, y2: int, x3: int, y3: int, thickness: int, color: int) -> void",
           "draw_ellipse_outline": "extern func draw_ellipse_outline as draw_ellipse_outline(centerX: int, centerY: int, radiusX: int, radiusY: int, thickness: int, color: int) -> void",
@@ -4891,12 +4869,7 @@
           "draw_circle_outline_on_image": "extern func draw_circle_outline_on_image as draw_circle_outline_on_image(destination: Image, centerX: int, centerY: int, radius: int, thickness: int, color: int) -> void",
           "draw_polygon_outline_on_image": "extern func draw_polygon_outline_on_image as draw_polygon_outline_on_image(destination: Image, points: *int, numPoints: int, thickness: int, color: int) -> void",
           "draw_rectangle_rounded_outline_on_image": "extern func draw_rectangle_rounded_outline_on_image as draw_rectangle_rounded_outline_on_image(destination: Image, x: int, y: int, width: int, height: int, cornerRadius: int, thickness: int, color: int) -> void",
-          "gui_begin_window": "extern func gui_begin_window as gui_begin_window(title: *char, rect: int) -> bool",
           "gui_end_window": "extern func gui_end_window as gui_end_window() -> void",
-          "gui_button": "extern func gui_button as gui_button(label: *char) -> bool",
-          "gui_label": "extern func gui_label as gui_label(text: *char) -> void",
-          "gui_text": "extern func gui_text as gui_text(text: *char) -> void",
-          "gui_checkbox": "extern func gui_checkbox as gui_checkbox(label: *char, state: bool) -> bool",
           "gui_slider": "extern func gui_slider as gui_slider(value: double, low: double, high: double) -> double",
           "gui_layout_row": "extern func gui_layout_row as gui_layout_row(widths: *int, numWidths: int, height: int) -> void",
           "gui_end": "extern func gui_end as gui_end() -> void",
@@ -4913,19 +4886,15 @@
           "mouse_button_down": "extern func mouse_button_down as mouse_button_down(button: int) -> bool",
           "mouse_button_released": "extern func mouse_button_released as mouse_button_released(button: int) -> bool",
           "mouse_button_up": "extern func mouse_button_up as mouse_button_up(button: int) -> bool",
-          "load_sound": "extern func load_sound as load_sound(filename: *char) -> Sound",
           "play_sound": "extern func play_sound as play_sound(sound: Sound, loop: bool) -> void",
           "stop_sound": "extern func stop_sound as stop_sound(sound: Sound) -> void",
           "unload_sound": "extern func unload_sound as unload_sound(sound: Sound) -> void",
-          "tts_sound": "extern func tts_sound as tts_sound(text: *char, phonetic: bool, pitch: int, speed: int, throat: int, mouth: int, sing: bool) -> Sound",
           "sfx_sound": "extern func sfx_sound as sfx_sound(params: *int) -> Sound",
           "sfx_generate": "extern func sfx_generate as sfx_generate(type: int) -> *int",
-          "load_tilemap": "extern func load_tilemap as load_tilemap(filename: *char) -> Tilemap",
           "unload_tilemap": "extern func unload_tilemap as unload_tilemap(tilemap: Tilemap) -> void",
           "tile_update": "extern func tile_update as tile_update(tilemap: Tilemap, deltaTime: double) -> void",
           "tile_map_size": "extern func tile_map_size as tile_map_size(tilemap: Tilemap) -> int",
           "tile_tile_size": "extern func tile_tile_size as tile_tile_size(tilemap: Tilemap) -> int",
-          "tile_map_prop": "extern func tile_map_prop as tile_map_prop(tilemap: Tilemap, name: *char) -> int",
           "tile_map_prop_count": "extern func tile_map_prop_count as tile_map_prop_count(tilemap: Tilemap) -> int",
           "tile_map_prop_at": "extern func tile_map_prop_at as tile_map_prop_at(tilemap: Tilemap, index: int) -> int",
           "tile_draw": "extern func tile_draw as tile_draw(tilemap: Tilemap, posX: int, posY: int) -> void",
@@ -4933,12 +4902,9 @@
           "tile_draw_on_image": "extern func tile_draw_on_image as tile_draw_on_image(dst: Image, tilemap: Tilemap, posX: int, posY: int) -> void",
           "tilemap_image": "extern func tilemap_image as tilemap_image(tilemap: Tilemap) -> Image",
           "tile_layer_count": "extern func tile_layer_count as tile_layer_count(tilemap: Tilemap) -> int",
-          "tile_layer_index": "extern func tile_layer_index as tile_layer_index(tilemap: Tilemap, name: *char) -> int",
-          "tile_layer_name": "extern func tile_layer_name as tile_layer_name(tilemap: Tilemap, layer: int) -> *char",
           "tile_layer_type": "extern func tile_layer_type as tile_layer_type(tilemap: Tilemap, layer: int) -> int",
           "tile_layer_size": "extern func tile_layer_size as tile_layer_size(tilemap: Tilemap, layer: int) -> int",
           "tile_layer_visible": "extern func tile_layer_visible as tile_layer_visible(tilemap: Tilemap, layer: int) -> bool",
-          "tile_layer_prop": "extern func tile_layer_prop as tile_layer_prop(tilemap: Tilemap, layer: int, name: *char) -> int",
           "tile_layer_prop_count": "extern func tile_layer_prop_count as tile_layer_prop_count(tilemap: Tilemap, layer: int) -> int",
           "tile_layer_prop_at": "extern func tile_layer_prop_at as tile_layer_prop_at(tilemap: Tilemap, layer: int, index: int) -> int",
           "tile_draw_layer": "extern func tile_draw_layer as tile_draw_layer(tilemap: Tilemap, layer: int, posX: int, posY: int) -> void",
@@ -4949,13 +4915,10 @@
           "tile_set_tile": "extern func tile_set_tile as tile_set_tile(tilemap: Tilemap, layer: int, column: int, row: int, gid: int) -> void",
           "tile_draw_tile": "extern func tile_draw_tile as tile_draw_tile(tilemap: Tilemap, gid: int, posX: int, posY: int) -> void",
           "tile_image": "extern func tile_image as tile_image(tilemap: Tilemap, gid: int) -> Image",
-          "tile_gid_prop": "extern func tile_gid_prop as tile_gid_prop(tilemap: Tilemap, gid: int, name: *char) -> int",
           "tile_gid_prop_count": "extern func tile_gid_prop_count as tile_gid_prop_count(tilemap: Tilemap, gid: int) -> int",
           "tile_gid_prop_at": "extern func tile_gid_prop_at as tile_gid_prop_at(tilemap: Tilemap, gid: int, index: int) -> int",
           "tile_object_count": "extern func tile_object_count as tile_object_count(tilemap: Tilemap, layer: int) -> int",
           "tile_object": "extern func tile_object as tile_object(tilemap: Tilemap, layer: int, index: int) -> int",
-          "tile_object_index": "extern func tile_object_index as tile_object_index(tilemap: Tilemap, layer: int, name: *char) -> int",
-          "tile_object_prop": "extern func tile_object_prop as tile_object_prop(tilemap: Tilemap, layer: int, index: int, name: *char) -> int",
           "tile_object_prop_count": "extern func tile_object_prop_count as tile_object_prop_count(tilemap: Tilemap, layer: int, index: int) -> int",
           "tile_object_prop_at": "extern func tile_object_prop_at as tile_object_prop_at(tilemap: Tilemap, layer: int, index: int, propIndex: int) -> int",
           "current_time": "extern func current_time as current_time() -> int",
@@ -4984,7 +4947,6 @@
         ],
         "registry": "ghcr.io/notnullgames",
         "imageRef": "ghcr.io/notnullgames/null0-cart-wat:latest",
-        "base": null,
         "decls": {
           "color_tint": "(import \"null0\" \"color_tint\" (func $color_tint (param i32 i32) (result i32)))",
           "color_fade": "(import \"null0\" \"color_fade\" (func $color_fade (param i32 f32) (result i32)))",
@@ -5162,7 +5124,6 @@
         ],
         "registry": "ghcr.io/notnullgames",
         "imageRef": "ghcr.io/notnullgames/null0-cart-walt:latest",
-        "base": null,
         "decls": {
           "color_tint": "type ColorTint = (i32, i32) => i32;\nimport { color_tint: ColorTint } from 'null0';",
           "color_fade": "type ColorFade = (i32, f32) => i32;\nimport { color_fade: ColorFade } from 'null0';",
@@ -5331,7 +5292,6 @@
         "highlight": "typescript",
         "callback": "export function update () {}",
         "toolchain": "QuickJS, baked into main.wasm",
-        "base": "c",
         "notes": [
           "The API is plain globals - nothing to import. Callbacks are ESM exports of `main.js`.",
           "Structs are plain objects (`{ r: 0, g: 121, b: 241, a: 255 }`); array args know their own length, so you never pass the count.",
@@ -5340,6 +5300,184 @@
         ],
         "registry": "ghcr.io/notnullgames",
         "imageRef": "ghcr.io/notnullgames/null0-cart-quickjs:latest",
+        "decls": {
+          "color_tint": "function color_tint(color: Color, tint: Color): Color",
+          "color_fade": "function color_fade(color: Color, alpha: number): Color",
+          "color_brightness": "function color_brightness(color: Color, factor: number): Color",
+          "color_invert": "function color_invert(color: Color): Color",
+          "color_alpha_blend": "function color_alpha_blend(dst: Color, src: Color): Color",
+          "color_contrast": "function color_contrast(color: Color, contrast: number): Color",
+          "color_bilinear_interpolate": "function color_bilinear_interpolate(color00: Color, color01: Color, color10: Color, color11: Color, coordinateX: number, coordinateY: number): Color",
+          "new_image": "function new_image(width: number, height: number, color: Color): Image",
+          "image_copy": "function image_copy(image: Image): Image",
+          "image_subimage": "function image_subimage(image: Image, x: number, y: number, width: number, height: number): Image",
+          "clear": "function clear(color: Color): void",
+          "draw_point": "function draw_point(x: number, y: number, color: Color): void",
+          "draw_line": "function draw_line(startPosX: number, startPosY: number, endPosX: number, endPosY: number, color: Color): void",
+          "draw_rectangle": "function draw_rectangle(posX: number, posY: number, width: number, height: number, color: Color): void",
+          "draw_triangle": "function draw_triangle(x1: number, y1: number, x2: number, y2: number, x3: number, y3: number, color: Color): void",
+          "draw_ellipse": "function draw_ellipse(centerX: number, centerY: number, radiusX: number, radiusY: number, color: Color): void",
+          "draw_circle": "function draw_circle(centerX: number, centerY: number, radius: number, color: Color): void",
+          "draw_polygon": "function draw_polygon(points: Vector[], color: Color): void",
+          "draw_arc": "function draw_arc(centerX: number, centerY: number, radius: number, startAngle: number, endAngle: number, segments: number, color: Color): void",
+          "draw_rectangle_rounded": "function draw_rectangle_rounded(x: number, y: number, width: number, height: number, cornerRadius: number, color: Color): void",
+          "draw_image": "function draw_image(src: Image, posX: number, posY: number): void",
+          "draw_image_tint": "function draw_image_tint(src: Image, posX: number, posY: number, tint: Color): void",
+          "draw_image_rotated": "function draw_image_rotated(src: Image, posX: number, posY: number, degrees: number, offsetX: number, offsetY: number, filter: ImageFilter): void",
+          "draw_image_flipped": "function draw_image_flipped(src: Image, posX: number, posY: number, flipHorizontal: boolean, flipVertical: boolean, flipDiagonal: boolean): void",
+          "draw_image_scaled": "function draw_image_scaled(src: Image, posX: number, posY: number, scaleX: number, scaleY: number, offsetX: number, offsetY: number, filter: ImageFilter): void",
+          "draw_text": "function draw_text(font: Font, text: string, posX: number, posY: number, color: Color): void",
+          "save_image": "function save_image(image: Image, filename: string): void",
+          "load_image": "function load_image(filename: string): Image",
+          "image_resize": "function image_resize(image: Image, newWidth: number, newHeight: number, filter: ImageFilter): Image",
+          "image_scale": "function image_scale(image: Image, scaleX: number, scaleY: number, filter: ImageFilter): Image",
+          "image_color_replace": "function image_color_replace(image: Image, color: Color, replace: Color): void",
+          "image_color_tint": "function image_color_tint(image: Image, color: Color): void",
+          "image_color_fade": "function image_color_fade(image: Image, alpha: number): void",
+          "font_copy": "function font_copy(font: Font): Font",
+          "font_scale": "function font_scale(font: Font, scaleX: number, scaleY: number, filter: ImageFilter): Font",
+          "load_font_bmf": "function load_font_bmf(filename: string, characters: string): Font",
+          "load_font_bmf_from_image": "function load_font_bmf_from_image(image: Image, characters: string): Font",
+          "measure_text": "function measure_text(font: Font, text: string, textLength: number): Dimensions",
+          "measure_image": "function measure_image(image: Image): Dimensions",
+          "load_font_tty": "function load_font_tty(filename: string, glyphWidth: number, glyphHeight: number, characters: string): Font",
+          "load_font_tty_from_image": "function load_font_tty_from_image(image: Image, glyphWidth: number, glyphHeight: number, characters: string): Font",
+          "load_font_ttf": "function load_font_ttf(filename: string, fontSize: number): Font",
+          "image_color_invert": "function image_color_invert(image: Image): void",
+          "image_alpha_border": "function image_alpha_border(image: Image, threshold: number): Rectangle",
+          "image_crop": "function image_crop(image: Image, x: number, y: number, width: number, height: number): void",
+          "image_alpha_crop": "function image_alpha_crop(image: Image, threshold: number): void",
+          "image_color_brightness": "function image_color_brightness(image: Image, factor: number): void",
+          "image_flip": "function image_flip(image: Image, horizontal: boolean, vertical: boolean): void",
+          "image_color_contrast": "function image_color_contrast(image: Image, contrast: number): void",
+          "image_alpha_mask": "function image_alpha_mask(image: Image, alphaMask: Image, posX: number, posY: number): void",
+          "image_rotate": "function image_rotate(image: Image, degrees: number, filter: ImageFilter): Image",
+          "image_gradient": "function image_gradient(width: number, height: number, topLeft: Color, topRight: Color, bottomLeft: Color, bottomRight: Color): Image",
+          "unload_image": "function unload_image(image: Image): void",
+          "unload_font": "function unload_font(font: Font): void",
+          "clear_image": "function clear_image(destination: Image, color: Color): void",
+          "draw_point_on_image": "function draw_point_on_image(destination: Image, x: number, y: number, color: Color): void",
+          "draw_line_on_image": "function draw_line_on_image(destination: Image, startPosX: number, startPosY: number, endPosX: number, endPosY: number, color: Color): void",
+          "draw_rectangle_on_image": "function draw_rectangle_on_image(destination: Image, posX: number, posY: number, width: number, height: number, color: Color): void",
+          "draw_triangle_on_image": "function draw_triangle_on_image(destination: Image, x1: number, y1: number, x2: number, y2: number, x3: number, y3: number, color: Color): void",
+          "draw_ellipse_on_image": "function draw_ellipse_on_image(destination: Image, centerX: number, centerY: number, radiusX: number, radiusY: number, color: Color): void",
+          "draw_circle_on_image": "function draw_circle_on_image(destination: Image, centerX: number, centerY: number, radius: number, color: Color): void",
+          "draw_polygon_on_image": "function draw_polygon_on_image(destination: Image, points: Vector[], color: Color): void",
+          "draw_rectangle_rounded_on_image": "function draw_rectangle_rounded_on_image(destination: Image, x: number, y: number, width: number, height: number, cornerRadius: number, color: Color): void",
+          "draw_image_on_image": "function draw_image_on_image(destination: Image, src: Image, posX: number, posY: number): void",
+          "draw_image_tint_on_image": "function draw_image_tint_on_image(destination: Image, src: Image, posX: number, posY: number, tint: Color): void",
+          "draw_image_rotated_on_image": "function draw_image_rotated_on_image(destination: Image, src: Image, posX: number, posY: number, degrees: number, offsetX: number, offsetY: number, filter: ImageFilter): void",
+          "draw_image_flipped_on_image": "function draw_image_flipped_on_image(destination: Image, src: Image, posX: number, posY: number, flipHorizontal: boolean, flipVertical: boolean, flipDiagonal: boolean): void",
+          "draw_image_scaled_on_image": "function draw_image_scaled_on_image(destination: Image, src: Image, posX: number, posY: number, scaleX: number, scaleY: number, offsetX: number, offsetY: number, filter: ImageFilter): void",
+          "draw_text_on_image": "function draw_text_on_image(destination: Image, font: Font, text: string, posX: number, posY: number, color: Color): void",
+          "draw_rectangle_outline": "function draw_rectangle_outline(posX: number, posY: number, width: number, height: number, thickness: number, color: Color): void",
+          "draw_triangle_outline": "function draw_triangle_outline(x1: number, y1: number, x2: number, y2: number, x3: number, y3: number, thickness: number, color: Color): void",
+          "draw_ellipse_outline": "function draw_ellipse_outline(centerX: number, centerY: number, radiusX: number, radiusY: number, thickness: number, color: Color): void",
+          "draw_circle_outline": "function draw_circle_outline(centerX: number, centerY: number, radius: number, thickness: number, color: Color): void",
+          "draw_polygon_outline": "function draw_polygon_outline(points: Vector[], thickness: number, color: Color): void",
+          "draw_arc_outline": "function draw_arc_outline(centerX: number, centerY: number, radius: number, startAngle: number, endAngle: number, segments: number, thickness: number, color: Color): void",
+          "draw_rectangle_rounded_outline": "function draw_rectangle_rounded_outline(x: number, y: number, width: number, height: number, cornerRadius: number, thickness: number, color: Color): void",
+          "draw_rectangle_outline_on_image": "function draw_rectangle_outline_on_image(destination: Image, posX: number, posY: number, width: number, height: number, thickness: number, color: Color): void",
+          "draw_triangle_outline_on_image": "function draw_triangle_outline_on_image(destination: Image, x1: number, y1: number, x2: number, y2: number, x3: number, y3: number, thickness: number, color: Color): void",
+          "draw_ellipse_outline_on_image": "function draw_ellipse_outline_on_image(destination: Image, centerX: number, centerY: number, radiusX: number, radiusY: number, thickness: number, color: Color): void",
+          "draw_circle_outline_on_image": "function draw_circle_outline_on_image(destination: Image, centerX: number, centerY: number, radius: number, thickness: number, color: Color): void",
+          "draw_polygon_outline_on_image": "function draw_polygon_outline_on_image(destination: Image, points: Vector[], thickness: number, color: Color): void",
+          "draw_rectangle_rounded_outline_on_image": "function draw_rectangle_rounded_outline_on_image(destination: Image, x: number, y: number, width: number, height: number, cornerRadius: number, thickness: number, color: Color): void",
+          "gui_begin_window": "function gui_begin_window(title: string, rect: Rectangle): boolean",
+          "gui_end_window": "function gui_end_window(): void",
+          "gui_button": "function gui_button(label: string): boolean",
+          "gui_label": "function gui_label(text: string): void",
+          "gui_text": "function gui_text(text: string): void",
+          "gui_checkbox": "function gui_checkbox(label: string, state: boolean): boolean",
+          "gui_slider": "function gui_slider(value: number, low: number, high: number): number",
+          "gui_layout_row": "function gui_layout_row(widths: number[], height: number): void",
+          "gui_end": "function gui_end(): void",
+          "gui_draw": "function gui_draw(dst: Image): void",
+          "key_pressed": "function key_pressed(key: Key): boolean",
+          "key_down": "function key_down(key: Key): boolean",
+          "key_released": "function key_released(key: Key): boolean",
+          "key_up": "function key_up(key: Key): boolean",
+          "gamepad_button_pressed": "function gamepad_button_pressed(gamepad: number, button: GamepadButton): boolean",
+          "gamepad_button_down": "function gamepad_button_down(gamepad: number, button: GamepadButton): boolean",
+          "gamepad_button_released": "function gamepad_button_released(gamepad: number, button: GamepadButton): boolean",
+          "mouse_position": "function mouse_position(): Vector",
+          "mouse_button_pressed": "function mouse_button_pressed(button: MouseButton): boolean",
+          "mouse_button_down": "function mouse_button_down(button: MouseButton): boolean",
+          "mouse_button_released": "function mouse_button_released(button: MouseButton): boolean",
+          "mouse_button_up": "function mouse_button_up(button: MouseButton): boolean",
+          "load_sound": "function load_sound(filename: string): Sound",
+          "play_sound": "function play_sound(sound: Sound, loop: boolean): void",
+          "stop_sound": "function stop_sound(sound: Sound): void",
+          "unload_sound": "function unload_sound(sound: Sound): void",
+          "tts_sound": "function tts_sound(text: string, phonetic: boolean, pitch: number, speed: number, throat: number, mouth: number, sing: boolean): Sound",
+          "sfx_sound": "function sfx_sound(params: SfxParams): Sound",
+          "sfx_generate": "function sfx_generate(type: SfxPresetType): SfxParams",
+          "load_tilemap": "function load_tilemap(filename: string): Tilemap",
+          "unload_tilemap": "function unload_tilemap(tilemap: Tilemap): void",
+          "tile_update": "function tile_update(tilemap: Tilemap, deltaTime: number): void",
+          "tile_map_size": "function tile_map_size(tilemap: Tilemap): Dimensions",
+          "tile_tile_size": "function tile_tile_size(tilemap: Tilemap): Dimensions",
+          "tile_map_prop": "function tile_map_prop(tilemap: Tilemap, name: string): TilemapProp",
+          "tile_map_prop_count": "function tile_map_prop_count(tilemap: Tilemap): number",
+          "tile_map_prop_at": "function tile_map_prop_at(tilemap: Tilemap, index: number): TilemapProp",
+          "tile_draw": "function tile_draw(tilemap: Tilemap, posX: number, posY: number): void",
+          "tile_draw_tint": "function tile_draw_tint(tilemap: Tilemap, posX: number, posY: number, tint: Color): void",
+          "tile_draw_on_image": "function tile_draw_on_image(dst: Image, tilemap: Tilemap, posX: number, posY: number): void",
+          "tilemap_image": "function tilemap_image(tilemap: Tilemap): Image",
+          "tile_layer_count": "function tile_layer_count(tilemap: Tilemap): number",
+          "tile_layer_index": "function tile_layer_index(tilemap: Tilemap, name: string): number",
+          "tile_layer_name": "function tile_layer_name(tilemap: Tilemap, layer: number): string",
+          "tile_layer_type": "function tile_layer_type(tilemap: Tilemap, layer: number): TileLayerKind",
+          "tile_layer_size": "function tile_layer_size(tilemap: Tilemap, layer: number): Dimensions",
+          "tile_layer_visible": "function tile_layer_visible(tilemap: Tilemap, layer: number): boolean",
+          "tile_layer_prop": "function tile_layer_prop(tilemap: Tilemap, layer: number, name: string): TilemapProp",
+          "tile_layer_prop_count": "function tile_layer_prop_count(tilemap: Tilemap, layer: number): number",
+          "tile_layer_prop_at": "function tile_layer_prop_at(tilemap: Tilemap, layer: number, index: number): TilemapProp",
+          "tile_draw_layer": "function tile_draw_layer(tilemap: Tilemap, layer: number, posX: number, posY: number): void",
+          "tile_draw_layer_tint": "function tile_draw_layer_tint(tilemap: Tilemap, layer: number, posX: number, posY: number, tint: Color): void",
+          "tile_draw_layer_on_image": "function tile_draw_layer_on_image(dst: Image, tilemap: Tilemap, layer: number, posX: number, posY: number): void",
+          "tile_layer_image": "function tile_layer_image(tilemap: Tilemap, layer: number): Image",
+          "tile_get_tile": "function tile_get_tile(tilemap: Tilemap, layer: number, column: number, row: number): number",
+          "tile_set_tile": "function tile_set_tile(tilemap: Tilemap, layer: number, column: number, row: number, gid: number): void",
+          "tile_draw_tile": "function tile_draw_tile(tilemap: Tilemap, gid: number, posX: number, posY: number): void",
+          "tile_image": "function tile_image(tilemap: Tilemap, gid: number): Image",
+          "tile_gid_prop": "function tile_gid_prop(tilemap: Tilemap, gid: number, name: string): TilemapProp",
+          "tile_gid_prop_count": "function tile_gid_prop_count(tilemap: Tilemap, gid: number): number",
+          "tile_gid_prop_at": "function tile_gid_prop_at(tilemap: Tilemap, gid: number, index: number): TilemapProp",
+          "tile_object_count": "function tile_object_count(tilemap: Tilemap, layer: number): number",
+          "tile_object": "function tile_object(tilemap: Tilemap, layer: number, index: number): TilemapObject",
+          "tile_object_index": "function tile_object_index(tilemap: Tilemap, layer: number, name: string): number",
+          "tile_object_prop": "function tile_object_prop(tilemap: Tilemap, layer: number, index: number, name: string): TilemapProp",
+          "tile_object_prop_count": "function tile_object_prop_count(tilemap: Tilemap, layer: number, index: number): number",
+          "tile_object_prop_at": "function tile_object_prop_at(tilemap: Tilemap, layer: number, index: number, propIndex: number): TilemapProp",
+          "current_time": "function current_time(): bigint",
+          "delta_time": "function delta_time(): number",
+          "random_int": "function random_int(min: number, max: number): number",
+          "random_seed_get": "function random_seed_get(): bigint",
+          "random_seed_set": "function random_seed_set(seed: bigint): void"
+        }
+      },
+      "bureau": {
+        "id": "bureau",
+        "binding": "carts/bureau/null0.d.ts",
+        "example": "carts/bureau/simple",
+        "title": "React (Bureau)",
+        "image": "bureau",
+        "kind": "interpreted",
+        "file": "main.tsx",
+        "highlight": "tsx",
+        "callback": "export function update() {}",
+        "toolchain": "QuickJS and Bureau, baked into main.wasm",
+        "notes": [
+          "[Bureau](https://bureau.tubatuba.net/) is a UI kit for games: draw your UI with its [components](https://bureau.tubatuba.net/library.html) and `render()` it once. Bureau's own website and docs describe Hermes, live-reload and a C++ API - none of those are in a cart.",
+          "The null0 API is plain globals, same as a JavaScript cart. What you draw in `update` goes under the UI. Without an `update`, the UI gets a black background.",
+          "Mouse, touch and keyboard drive the UI on their own. For a gamepad, call `useGamepad()` and `useGamepadDriver(true)` (from `bureau/kit/input/useGamepad.ts`) in one component.",
+          "On the native host, wasm is interpreted. Menus, shops and dialogs are fast, but a component that re-renders a lot of text every frame is not: draw things like scores and timers with `draw_text`.",
+          "Only Bureau's Rathaus font is included, with latin characters. To use another face from its type styles, put the file at the path Bureau expects (like `fonts/IBMPlexSans-Regular.ttf`) next to `main.tsx`.",
+          "To change colors, fonts and sizes, add a [`looks.ts`](https://github.com/explodi/bureau/blob/main/docs/integrating.md#your-own-looks) next to `main.tsx`."
+        ],
+        "registry": "ghcr.io/notnullgames",
+        "imageRef": "ghcr.io/notnullgames/null0-cart-bureau:latest",
         "decls": {
           "color_tint": "function color_tint(color: Color, tint: Color): Color",
           "color_fade": "function color_fade(color: Color, alpha: number): Color",
@@ -5515,7 +5653,6 @@
         ],
         "registry": "ghcr.io/notnullgames",
         "imageRef": "ghcr.io/notnullgames/null0-cart-python:latest",
-        "base": null,
         "decls": {
           "color_tint": "def color_tint(color: Color, tint: Color) -> Color",
           "color_fade": "def color_fade(color: Color, alpha: float) -> Color",
@@ -5691,7 +5828,6 @@
         ],
         "registry": "ghcr.io/notnullgames",
         "imageRef": "ghcr.io/notnullgames/null0-cart-lua:latest",
-        "base": null,
         "decls": {
           "color_tint": "function color_tint(color, tint) end",
           "color_fade": "function color_fade(color, alpha) end",
@@ -5870,7 +6006,6 @@
         "highlight": "dart",
         "callback": "var update = Fn.new {}",
         "toolchain": "wren, baked into main.wasm",
-        "base": "c",
         "notes": [
           "`import \"null0\" for Null0, BLUE` - the API hangs off the `Null0` class.",
           "Callbacks are `Fn` values assigned to top-level variables."
@@ -6053,7 +6188,6 @@
         ],
         "registry": "ghcr.io/notnullgames",
         "imageRef": "ghcr.io/notnullgames/null0-cart-cyber:latest",
-        "base": null,
         "decls": {
           "color_tint": "fn color_tint(color Color, tint Color) -> Color",
           "color_fade": "fn color_fade(color Color, alpha f32) -> Color",
@@ -6216,7 +6350,6 @@
   "carts": [
     "colorbars_c",
     "colorbars_nelua",
-    "demo_as",
     "demo_c",
     "demo_c3",
     "demo_cyber",
@@ -6246,6 +6379,7 @@
     "input_js",
     "sfx_c",
     "simple_as",
+    "simple_bureau",
     "simple_c",
     "simple_c3",
     "simple_cyber",
@@ -6276,95 +6410,99 @@
   "sources": {
     "c": {
       "path": "carts/c/simple/main.c",
-      "code": "#include \"null0.h\"\n\nint main() {\n  clear(BLUE);\n  draw_circle(100, 100, 50, RED);\n  return 0;\n}\n\n// callbacks (optional - implement as needed)\n\n// void update() {}\n// void unload() {}\n// void buttonUp(GamepadButton button, u32 player) {}\n// void buttonDown(GamepadButton button, u32 player) {}\n// void keyUp(Key key) {}\n// void keyDown(Key key) {}\n// void mouseDown(MouseButton button) {}\n// void mouseUp(MouseButton button) {}\n// void mouseMoved(f32 x, f32 y) {}\n"
+      "code": "#include \"null0.h\"\n\n// every language's `simple` cart draws exactly this, so you can put any two\n// of them side by side and see only the language differ\n\nint main() {\n  clear(BLUE);\n  draw_circle(100, 100, 50, RED);\n  draw_text(FONT_DEFAULT, \"hello from C\", 170, 92, WHITE);\n  return 0;\n}\n\n// callbacks (optional - implement as needed)\n\n// void update() {}\n// void unload() {}\n// void buttonUp(GamepadButton button, u32 player) {}\n// void buttonDown(GamepadButton button, u32 player) {}\n// void keyUp(Key key) {}\n// void keyDown(Key key) {}\n// void mouseDown(MouseButton button) {}\n// void mouseUp(MouseButton button) {}\n// void mouseMoved(f32 x, f32 y) {}\n"
     },
     "rust": {
       "path": "carts/rust/examples/simple/src/lib.rs",
-      "code": "#![no_std]\n\nuse null0::*;\n\nstatic mut FRAME_COUNT: u32 = 0;\n\n#[no_mangle]\npub extern \"C\" fn load() {\n    // Game initialization\n}\n\n#[no_mangle]\npub extern \"C\" fn update() {\n    unsafe {\n        FRAME_COUNT += 1;\n        \n        // Clear screen with dark blue\n        clear(DARKBLUE);\n        \n        // Draw some shapes\n        draw_rectangle(50, 50, 100, 60, RED);\n        draw_circle(200, 100, 30, GREEN);\n        draw_triangle(300, 50, 350, 150, 250, 150, YELLOW);\n        \n        // Draw some text\n        draw_text(FONT_DEFAULT, cstr!(\"Hello from Rust!\"), 50, 200, WHITE);\n        draw_text(FONT_DEFAULT, cstr!(\"null0 Fantasy Console\"), 50, 220, LIGHTGRAY);\n        \n        // Draw frame counter\n        let frame_text = if FRAME_COUNT % 60 < 30 {\n            cstr!(\"Frame counter blinking\")\n        } else {\n            cstr!(\"                     \")\n        };\n        draw_text(FONT_DEFAULT, frame_text, 50, 250, SKYBLUE);\n        \n        // Draw some input-responsive elements\n        if key_down(Key::KEY_SPACE) {\n            draw_text(FONT_DEFAULT, cstr!(\"SPACE is pressed!\"), 50, 280, ORANGE);\n        }\n        \n        if key_pressed(Key::KEY_ENTER) {\n            draw_rectangle(400, 200, 50, 50, MAGENTA);\n        }\n    }\n}\n\n#[no_mangle]\npub extern \"C\" fn unload() {\n    // Cleanup when cart is unloaded\n}\n"
+      "code": "#![no_std]\n\nuse null0::*;\n\n#[no_mangle]\npub extern \"C\" fn load() {\n    unsafe {\n        clear(BLUE);\n        draw_circle(100, 100, 50, RED);\n        draw_text(FONT_DEFAULT, cstr!(\"hello from Rust\"), 170, 92, WHITE);\n    }\n}\n\n// callbacks (optional - implement as needed)\n//\n//   #[no_mangle]\n//   pub extern \"C\" fn update() {}\n"
     },
     "zig": {
       "path": "carts/zig/simple/main.zig",
-      "code": "const null0 = @import(\"null0.zig\");\n\n// zig needs an entry-point for wasm32-wasi executables\npub fn main() void {}\n\nexport fn load() void {\n    null0.clear(null0.BLUE);\n    null0.draw_circle(100, 100, 50, null0.RED);\n}\n\n// callbacks (optional - implement as needed)\n\n// export fn update() void {}\n// export fn unload() void {}\n// export fn buttonUp(button: null0.GamepadButton, player: u32) void {\n//     _ = button;\n//     _ = player;\n// }\n// export fn buttonDown(button: null0.GamepadButton, player: u32) void {\n//     _ = button;\n//     _ = player;\n// }\n// export fn keyUp(key: null0.Key) void {\n//     _ = key;\n// }\n// export fn keyDown(key: null0.Key) void {\n//     _ = key;\n// }\n// export fn mouseDown(button: null0.MouseButton) void {\n//     _ = button;\n// }\n// export fn mouseUp(button: null0.MouseButton) void {\n//     _ = button;\n// }\n// export fn mouseMoved(x: f32, y: f32) void {\n//     _ = x;\n//     _ = y;\n// }\n"
+      "code": "const null0 = @import(\"null0.zig\");\n\n// zig needs an entry-point for wasm32-wasi executables\npub fn main() void {}\n\nexport fn load() void {\n    null0.clear(null0.BLUE);\n    null0.draw_circle(100, 100, 50, null0.RED);\n    null0.draw_text(null0.FONT_DEFAULT, \"hello from Zig\", 170, 92, null0.WHITE);\n}\n\n// callbacks (optional - implement as needed)\n\n// export fn update() void {}\n// export fn unload() void {}\n"
     },
     "go": {
       "path": "carts/go/simple/main.go",
-      "code": "package main\n\nimport null0 \"null0\"\n\n//export load\nfunc load() {\n\tnull0.Clear(null0.BLUE)\n\tnull0.DrawCircle(100, 100, 50, null0.RED)\n}\n\n// callbacks (optional - implement as needed)\n\n// //export update\n// func update() {}\n\n// //export unload\n// func unload() {}\n\n// //export buttonUp\n// func buttonUp(button null0.GamepadButton, player uint32) {}\n\n// //export buttonDown\n// func buttonDown(button null0.GamepadButton, player uint32) {}\n\n// //export keyUp\n// func keyUp(key null0.Key) {}\n\n// //export keyDown\n// func keyDown(key null0.Key) {}\n\n// //export mouseDown\n// func mouseDown(button null0.MouseButton) {}\n\n// //export mouseUp\n// func mouseUp(button null0.MouseButton) {}\n\n// //export mouseMoved\n// func mouseMoved(x, y float32) {}\n\nfunc main() {}\n"
+      "code": "package main\n\nimport null0 \"null0\"\n\n//export load\nfunc load() {\n\tnull0.Clear(null0.BLUE)\n\tnull0.DrawCircle(100, 100, 50, null0.RED)\n\tnull0.DrawText(null0.FONT_DEFAULT, \"hello from Go\", 170, 92, null0.WHITE)\n}\n\n// tinygo needs a main, even though null0 never calls it\nfunc main() {}\n\n// callbacks (optional - implement as needed)\n//\n//\t//export update\n//\tfunc update() {}\n"
     },
     "nim": {
       "path": "carts/nim/simple/main.nim",
-      "code": "import null0\n\nproc load*() {.wasm.} =\n  clear(BLUE)\n  draw_circle(100, 100, 50, RED)\n  echo \"Hello from simple(load).\"\n\n\n# callbacks (optional - implement as needed)\n\n# proc update*() {.wasm.} =\n#   discard\n\n# proc unload*() {.wasm.} =\n#   discard\n\n# proc buttonUp*(button: GamepadButton, player: cuint) {.wasm.} =\n#   discard\n\n# proc buttonDown*(button: GamepadButton, player: cuint) {.wasm.} =\n#   discard\n\n# proc keyUp*(key: Key) {.wasm.} =\n#   discard\n\n# proc keyDown*(key: Key) {.wasm.} =\n#   discard\n\n# proc mouseDown*(button: cuint) {.wasm.} =\n#   discard\n\n# proc mouseUp*(button: cuint) {.wasm.} =\n#   discard\n\n# proc mouseMoved*(x: cfloat, y: cfloat) {.wasm.} =\n#   discard\n"
+      "code": "import null0\n\nproc load*() {.wasm.} =\n  clear(BLUE)\n  draw_circle(100, 100, 50, RED)\n  draw_text(FONT_DEFAULT, \"hello from Nim\", 170, 92, WHITE)\n\n# callbacks (optional - implement as needed)\n#\n#   proc update*() {.wasm.} =\n#     discard\n"
     },
     "nelua": {
       "path": "carts/nelua/simple/main.nelua",
-      "code": "require 'null0'\n\nlocal function load() <cexport'load'>\n  clear(BLUE)\n  draw_circle(100, 100, 50, RED)\nend\n\n-- callbacks (optional - implement as needed)\n\n-- local function update() <cexport'update'> end\n-- local function unload() <cexport'unload'> end\n-- local function buttonUp(button: GamepadButton, player: uint32) <cexport'buttonUp'> end\n-- local function buttonDown(button: GamepadButton, player: uint32) <cexport'buttonDown'> end\n-- local function keyUp(key: Key) <cexport'keyUp'> end\n-- local function keyDown(key: Key) <cexport'keyDown'> end\n-- local function mouseDown(button: MouseButton) <cexport'mouseDown'> end\n-- local function mouseUp(button: MouseButton) <cexport'mouseUp'> end\n-- local function mouseMoved(x: float32, y: float32) <cexport'mouseMoved'> end\n"
+      "code": "require 'null0'\n\nlocal function load() <cexport'load'>\n  clear(BLUE)\n  draw_circle(100, 100, 50, RED)\n  draw_text(FONT_DEFAULT, 'hello from Nelua', 170, 92, WHITE)\nend\n\n-- callbacks (optional - implement as needed)\n--\n--   local function update() <cexport'update'> end\n"
     },
     "as": {
       "path": "carts/as/simple/main.ts",
-      "code": "// AssemblyScript null0 cart example\n\nimport { clear, DARKBLUE } from 'null0.ts'\n\nexport function load(): void {\n  clear(DARKBLUE)\n}\n"
+      "code": "import { clear, draw_circle, draw_text, BLUE, RED, WHITE, FONT_DEFAULT } from 'null0.ts'\n\nexport function load(): void {\n  clear(BLUE)\n  draw_circle(100, 100, 50, RED)\n  draw_text(FONT_DEFAULT, 'hello from AssemblyScript', 170, 92, WHITE)\n}\n\n// other callbacks you can export:\n//\n//   export function update(): void {}\n"
     },
     "odin": {
       "path": "carts/odin/simple/main.odin",
-      "code": "package main\n\nimport null0 \"null0\"\n\n@(export)\nload :: proc \"c\" () {\n    null0.clear(null0.BLUE)\n    null0.draw_circle(100, 100, 50, null0.RED)\n}\n\n// callbacks (optional - implement as needed)\n\n// @(export)\n// update :: proc \"c\" () {}\n\n// @(export)\n// unload :: proc \"c\" () {}\n\n// @(export)\n// buttonUp :: proc \"c\" (button: null0.GamepadButton, player: u32) {}\n\n// @(export)\n// buttonDown :: proc \"c\" (button: null0.GamepadButton, player: u32) {}\n\n// @(export)\n// keyUp :: proc \"c\" (key: null0.Key) {}\n\n// @(export)\n// keyDown :: proc \"c\" (key: null0.Key) {}\n\n// @(export)\n// mouseDown :: proc \"c\" (button: null0.MouseButton) {}\n\n// @(export)\n// mouseUp :: proc \"c\" (button: null0.MouseButton) {}\n\n// @(export)\n// mouseMoved :: proc \"c\" (x, y: f32) {}\n"
+      "code": "package main\n\nimport null0 \"null0\"\n\n@(export)\nload :: proc \"c\" () {\n    null0.clear(null0.BLUE)\n    null0.draw_circle(100, 100, 50, null0.RED)\n    null0.draw_text(null0.FONT_DEFAULT, \"hello from Odin\", 170, 92, null0.WHITE)\n}\n\n// callbacks (optional - implement as needed)\n//\n//   @(export)\n//   update :: proc \"c\" () {}\n"
     },
     "c3": {
       "path": "carts/c3/simple/main.c3",
-      "code": "module main;\n\nimport null0;\n\nfn void load() @export(\"load\") {\n    null0::clear(null0::BLUE);\n    null0::draw_circle(100, 100, 50, null0::RED);\n}\n\n// callbacks (optional - implement as needed)\n\n// fn void update() @export(\"update\") {}\n// fn void unload() @export(\"unload\") {}\n// fn void buttonUp(int button, uint player) @export(\"buttonUp\") {}\n// fn void buttonDown(int button, uint player) @export(\"buttonDown\") {}\n// fn void keyUp(int key) @export(\"keyUp\") {}\n// fn void keyDown(int key) @export(\"keyDown\") {}\n// fn void mouseDown(int button) @export(\"mouseDown\") {}\n// fn void mouseUp(int button) @export(\"mouseUp\") {}\n// fn void mouseMoved(float x, float y) @export(\"mouseMoved\") {}\n"
+      "code": "module main;\nimport null0;\n\nfn void load() @export(\"load\") {\n    null0::clear(null0::BLUE);\n    null0::draw_circle(100, 100, 50, null0::RED);\n    null0::draw_text(null0::FONT_DEFAULT, \"hello from C3\", 170, 92, null0::WHITE);\n}\n\n// callbacks (optional - implement as needed)\n//\n//   fn void update() @export(\"update\") {}\n"
     },
     "d": {
       "path": "carts/d/simple/main.d",
-      "code": "import null0;\n\nexport extern(C) void load() {\n    clear(BLUE);\n    draw_circle(100, 100, 50, RED);\n}\n\n// callbacks (optional - implement as needed)\n\n// export extern(C) void update() {}\n// export extern(C) void unload() {}\n// export extern(C) void buttonUp(GamepadButton button, uint player) {}\n// export extern(C) void buttonDown(GamepadButton button, uint player) {}\n// export extern(C) void keyUp(Key key) {}\n// export extern(C) void keyDown(Key key) {}\n// export extern(C) void mouseDown(MouseButton button) {}\n// export extern(C) void mouseUp(MouseButton button) {}\n// export extern(C) void mouseMoved(float x, float y) {}\n"
+      "code": "import null0;\n\nexport extern(C) void load() {\n    clear(BLUE);\n    draw_circle(100, 100, 50, RED);\n    draw_text(FONT_DEFAULT, \"hello from D\", 170, 92, WHITE);\n}\n\n// callbacks (optional - implement as needed)\n//\n//   export extern(C) void update() {}\n"
     },
     "onyx": {
       "path": "carts/onyx/simple/main.onyx",
-      "code": "#load \"null0.onyx\"\n\n// onyx needs a main, null0 will call load/update/etc itself\nmain :: () {}\n\nload :: () {\n    clear(BLUE);\n    draw_circle(100, 100, 50, RED);\n}\n#export \"load\" load\n\n// callbacks (optional - implement as needed)\n\n// update :: () {}\n// #export \"update\" update\n\n// unload :: () {}\n// #export \"unload\" unload\n\n// buttonUp :: (button: i32, player: u32) {}\n// #export \"buttonUp\" buttonUp\n\n// buttonDown :: (button: i32, player: u32) {}\n// #export \"buttonDown\" buttonDown\n\n// keyUp :: (key: i32) {}\n// #export \"keyUp\" keyUp\n\n// keyDown :: (key: i32) {}\n// #export \"keyDown\" keyDown\n\n// mouseDown :: (button: i32) {}\n// #export \"mouseDown\" mouseDown\n\n// mouseUp :: (button: i32) {}\n// #export \"mouseUp\" mouseUp\n\n// mouseMoved :: (x: f32, y: f32) {}\n// #export \"mouseMoved\" mouseMoved\n"
+      "code": "#load \"null0.onyx\"\n\n// onyx needs a main, even though null0 never calls it\nmain :: () {}\n\nload :: () {\n    clear(BLUE);\n    draw_circle(100, 100, 50, RED);\n    // a string crosses as a pointer to null-terminated utf8; cstr() from the\n    // bindings does that conversion\n    draw_text(FONT_DEFAULT, cstr(\"hello from Onyx\"), 170, 92, WHITE);\n}\n\n#export \"load\" load\n\n// callbacks (optional - implement as needed)\n//\n//   update :: () {}\n//   #export \"update\" update\n"
     },
     "grain": {
       "path": "carts/grain/simple/main.gr",
-      "code": "module Main\n\n// the null0-cart-grain docker image provides null0.gr; you only need to\n// ship your own copy if you build outside docker\nfrom \"./null0.gr\" include Null0\n\n// called on load\n@unsafe\nprovide let load = () => {\n  Null0.initColors()\n  Null0.clear(Null0.blue)\n  Null0.draw_circle(100n, 100n, 50n, Null0.red)\n}\n\n// called on every frame\nprovide let update = () => void\n\n// other callbacks you can implement:\n// provide let unload = () => void\n// @unsafe\n// provide let buttonUp = (button: WasmI32, player: WasmI32) => void\n// @unsafe\n// provide let buttonDown = (button: WasmI32, player: WasmI32) => void\n// @unsafe\n// provide let keyUp = (key: WasmI32) => void\n// @unsafe\n// provide let keyDown = (key: WasmI32) => void\n// @unsafe\n// provide let mouseDown = (button: WasmI32) => void\n// @unsafe\n// provide let mouseUp = (button: WasmI32) => void\n// @unsafe\n// provide let mouseMoved = (x: WasmF32, y: WasmF32) => void\n"
+      "code": "module Main\n\nfrom \"runtime/unsafe/wasmi32\" include WasmI32\nfrom \"./null0.gr\" include Null0\n\n// grain numbers cross the boundary as raw wasm values, so they're written\n// `100n`. Colors and strings are pointers into memory - initColors() fills in\n// the color constants, and the text bytes go in by hand just below.\n@unsafe\nprovide let load = () => {\n  Null0.initColors()\n\n  // past the color constants; null-terminated, like any C string\n  let textPtr = 65700n\n  WasmI32.store8(textPtr, 104n, 0n)\n  WasmI32.store8(textPtr, 101n, 1n)\n  WasmI32.store8(textPtr, 108n, 2n)\n  WasmI32.store8(textPtr, 108n, 3n)\n  WasmI32.store8(textPtr, 111n, 4n)\n  WasmI32.store8(textPtr, 32n, 5n)\n  WasmI32.store8(textPtr, 102n, 6n)\n  WasmI32.store8(textPtr, 114n, 7n)\n  WasmI32.store8(textPtr, 111n, 8n)\n  WasmI32.store8(textPtr, 109n, 9n)\n  WasmI32.store8(textPtr, 32n, 10n)\n  WasmI32.store8(textPtr, 71n, 11n)\n  WasmI32.store8(textPtr, 114n, 12n)\n  WasmI32.store8(textPtr, 97n, 13n)\n  WasmI32.store8(textPtr, 105n, 14n)\n  WasmI32.store8(textPtr, 110n, 15n)\n  WasmI32.store8(textPtr, 0n, 16n)\n\n  Null0.clear(Null0.blue)\n  Null0.draw_circle(100n, 100n, 50n, Null0.red)\n  Null0.draw_text(0n, textPtr, 170n, 92n, Null0.white)\n}\n\nprovide let update = () => void\n"
     },
     "haxe": {
       "path": "carts/haxe/simple/Main.hx",
-      "code": "class Main {\n  static function main() {\n    Null0.onLoad = () -> {\n      Null0.clear(Null0.BLUE);\n      Null0.drawCircle(100, 100, 50, Null0.RED);\n      Null0.drawText(Null0.FONT_DEFAULT, \"hello from haxe\", 130, 90, Null0.WHITE);\n    };\n\n    Null0.onUpdate = () -> {\n      // runs every frame\n    };\n  }\n}\n\n// other callbacks you can set in main():\n//\n//   Null0.onUnload = () -> {}\n//   Null0.onButtonUp = (button:GamepadButton, player:Int) -> {}\n//   Null0.onButtonDown = (button:GamepadButton, player:Int) -> {}\n//   Null0.onKeyUp = (key:Key) -> {}\n//   Null0.onKeyDown = (key:Key) -> {}\n//   Null0.onMouseDown = (button:MouseButton) -> {}\n//   Null0.onMouseUp = (button:MouseButton) -> {}\n//   Null0.onMouseMoved = (x:Single, y:Single) -> {}\n//\n// types live in the Null0 module: import Null0.Color, import Null0.Key, ...\n"
+      "code": "class Main {\n  static function main() {\n    Null0.onLoad = () -> {\n      Null0.clear(Null0.BLUE);\n      Null0.drawCircle(100, 100, 50, Null0.RED);\n      Null0.drawText(Null0.FONT_DEFAULT, \"hello from Haxe\", 170, 92, Null0.WHITE);\n    };\n  }\n}\n\n// other callbacks you can set in main():\n//\n//   Null0.onUpdate = () -> {}\n//   Null0.onButtonDown = (button:GamepadButton, player:Int) -> {}\n"
     },
     "haskell": {
       "path": "carts/haskell/simple/Main.hs",
-      "code": "{-# LANGUAGE ForeignFunctionInterface #-}\nmodule Main where\n\nimport Null0\n\n-- required by GHC's module conventions, but never called: -no-hs-main\n-- means the linker drops the usual RTS-wrapped main, and null0 only calls\n-- the foreign-exported functions below\nmain :: IO ()\nmain = return ()\n\nforeign export ccall \"load\" load :: IO ()\n\nload :: IO ()\nload = do\n  clear blue\n  drawCircle 100 100 50 red\n\n-- callbacks (optional - implement, and foreign export, as needed)\n\n-- foreign export ccall \"update\" update :: IO ()\n-- update :: IO ()\n-- update = return ()\n\n-- foreign export ccall \"unload\" unload :: IO ()\n-- unload :: IO ()\n-- unload = return ()\n\n-- foreign export ccall \"buttonUp\" buttonUp :: Int32 -> Word32 -> IO ()\n-- buttonUp :: Int32 -> Word32 -> IO ()\n-- buttonUp button player = return ()\n\n-- foreign export ccall \"buttonDown\" buttonDown :: Int32 -> Word32 -> IO ()\n-- buttonDown :: Int32 -> Word32 -> IO ()\n-- buttonDown button player = return ()\n\n-- foreign export ccall \"keyUp\" keyUp :: Int32 -> IO ()\n-- keyUp :: Int32 -> IO ()\n-- keyUp key = return ()\n\n-- foreign export ccall \"keyDown\" keyDown :: Int32 -> IO ()\n-- keyDown :: Int32 -> IO ()\n-- keyDown key = return ()\n\n-- foreign export ccall \"mouseDown\" mouseDown :: Int32 -> IO ()\n-- mouseDown :: Int32 -> IO ()\n-- mouseDown button = return ()\n\n-- foreign export ccall \"mouseUp\" mouseUp :: Int32 -> IO ()\n-- mouseUp :: Int32 -> IO ()\n-- mouseUp button = return ()\n\n-- foreign export ccall \"mouseMoved\" mouseMoved :: CFloat -> CFloat -> IO ()\n-- mouseMoved :: CFloat -> CFloat -> IO ()\n-- mouseMoved x y = return ()\n"
+      "code": "{-# LANGUAGE ForeignFunctionInterface #-}\n\nmodule Main where\n\nimport Null0\n\n-- wasm32-wasi-ghc builds a reactor module, so main is never the entry point\nmain :: IO ()\nmain = return ()\n\nforeign export ccall \"load\" load :: IO ()\n\nload :: IO ()\nload = do\n  clear blue\n  drawCircle 100 100 50 red\n  drawText fontDefault \"hello from Haskell\" 170 92 white\n\n-- callbacks (optional - add a `foreign export ccall` for each one you want)\n--\n--   foreign export ccall \"update\" update :: IO ()\n--   update :: IO ()\n--   update = return ()\n"
     },
     "zenc": {
       "path": "carts/zenc/simple/main.zc",
-      "code": "// null0 Zen-C example: color bars\ninclude \"null0.h\"\n\nexport fn load() {\n    // Draw colored bars across the screen, one predefined color constant\n    // at a time (zc v0.4.4 segfaults its own compiler on any cart-authored\n    // declaration naming Color/Vector/etc - see tools/gen_cart_zenc.js;\n    // carts/zenc/demo has a real Vector[] example via the generated\n    // primitive-typed draw_polygon wrapper)\n\n    let margin: int = 10;\n    let bar_width: int = (SCREEN_WIDTH - margin * 11) / 10;\n    let bar_height: int = SCREEN_HEIGHT - margin * 2;\n\n    // draw a couple circles for visual interest\n    draw_circle(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2, 150, WHITE);\n    draw_circle(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2, 100, RED);\n    draw_circle(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2, 50, BLACK);\n\n    // draw each bar individually\n    let bx: int = margin;\n    draw_rectangle(bx, margin, bar_width, bar_height, RED);\n    draw_rectangle_outline(bx, margin, bar_width, bar_height, 1, WHITE);\n    bx += bar_width + margin;\n\n    draw_rectangle(bx, margin, bar_width, bar_height, ORANGE);\n    draw_rectangle_outline(bx, margin, bar_width, bar_height, 1, WHITE);\n    bx += bar_width + margin;\n\n    draw_rectangle(bx, margin, bar_width, bar_height, YELLOW);\n    draw_rectangle_outline(bx, margin, bar_width, bar_height, 1, WHITE);\n    bx += bar_width + margin;\n\n    draw_rectangle(bx, margin, bar_width, bar_height, GREEN);\n    draw_rectangle_outline(bx, margin, bar_width, bar_height, 1, WHITE);\n    bx += bar_width + margin;\n\n    draw_rectangle(bx, margin, bar_width, bar_height, BLUE);\n    draw_rectangle_outline(bx, margin, bar_width, bar_height, 1, WHITE);\n    bx += bar_width + margin;\n\n    draw_rectangle(bx, margin, bar_width, bar_height, PURPLE);\n    draw_rectangle_outline(bx, margin, bar_width, bar_height, 1, WHITE);\n    bx += bar_width + margin;\n\n    draw_rectangle(bx, margin, bar_width, bar_height, PINK);\n    draw_rectangle_outline(bx, margin, bar_width, bar_height, 1, WHITE);\n    bx += bar_width + margin;\n\n    draw_rectangle(bx, margin, bar_width, bar_height, SKYBLUE);\n    draw_rectangle_outline(bx, margin, bar_width, bar_height, 1, WHITE);\n    bx += bar_width + margin;\n\n    draw_rectangle(bx, margin, bar_width, bar_height, LIME);\n    draw_rectangle_outline(bx, margin, bar_width, bar_height, 1, WHITE);\n    bx += bar_width + margin;\n\n    draw_rectangle(bx, margin, bar_width, bar_height, MAGENTA);\n    draw_rectangle_outline(bx, margin, bar_width, bar_height, 1, WHITE);\n}\n\nexport fn update() {\n    // nothing to do per-frame\n}\n\n// Other available callbacks:\n// export fn unload() { }\n// export fn keyDown(key: int) { }\n// export fn keyUp(key: int) { }\n// export fn buttonDown(button: int, player: uint) { }\n// export fn buttonUp(button: int, player: uint) { }\n// export fn mouseDown(button: int) { }\n// export fn mouseUp(button: int) { }\n// export fn mouseMoved(x: float, y: float) { }\n"
+      "code": "include \"null0.h\"\n\nexport fn load() {\n    clear(BLUE);\n    draw_circle(100, 100, 50, RED);\n    draw_text(FONT_DEFAULT, \"hello from Zen-C\", 170, 92, WHITE);\n}\n\n// callbacks (optional - implement as needed)\n//\n//   export fn update() {}\n"
     },
     "jik": {
       "path": "carts/jik/simple/main.jik",
-      "code": "// null0 Jik example: color bars\n//\n// NOTE: Jik does not have u8, f32, or uint types, so we use C wrappers\n// in the @embed block to bridge the gap.\n\n@embed{C_END}\n#include \"null0.h\"\n\n// C wrappers to bridge Jik's type system to null0's ABI\nstatic void jik_clear(int r, int g, int b, int a) {\n    Color c = { (unsigned char)r, (unsigned char)g, (unsigned char)b, (unsigned char)a };\n    clear(c);\n}\nstatic void jik_draw_rect(int x, int y, int w, int h, int r, int g, int b, int a) {\n    Color c = { (unsigned char)r, (unsigned char)g, (unsigned char)b, (unsigned char)a };\n    draw_rectangle(x, y, w, h, c);\n}\nstatic void jik_draw_rect_outline(int x, int y, int w, int h, int t, int r, int g, int b, int a) {\n    Color c = { (unsigned char)r, (unsigned char)g, (unsigned char)b, (unsigned char)a };\n    draw_rectangle_outline(x, y, w, h, t, c);\n}\nstatic void jik_draw_circ(int cx, int cy, int rad, int r, int g, int b, int a) {\n    Color c = { (unsigned char)r, (unsigned char)g, (unsigned char)b, (unsigned char)a };\n    draw_circle(cx, cy, rad, c);\n}\n\n\nC_END\n\n// Jik extern declarations for the C wrappers\nextern func jik_clear as clear(r: int, g: int, b: int, a: int) -> void\nextern func jik_draw_rect as draw_rect(x: int, y: int, w: int, h: int, r: int, g: int, b: int, a: int) -> void\nextern func jik_draw_rect_outline as draw_rect_outline(x: int, y: int, w: int, h: int, t: int, r: int, g: int, b: int, a: int) -> void\nextern func jik_draw_circ as draw_circle(cx: int, cy: int, rad: int, r: int, g: int, b: int, a: int) -> void\n\nfunc rect(x: int, w: int, r: int, g: int, b: int):\n    draw_rect(x, 10, w, 460, r, g, b, 255)\n    draw_rect_outline(x, 10, w, 460, 1, 255, 255, 255, 255)\nend\n\nfunc load():\n    w := (640 - 11 * 10) / 10\n\n    // circles for visual interest\n    draw_circle(320, 240, 150, 255, 255, 255, 255)\n    draw_circle(320, 240, 100, 230, 41, 55, 255)\n    draw_circle(320, 240, 50, 0, 0, 0, 255)\n\n    // colored bars\n    rect(10, w, 230, 41, 55)\n    rect(10 + (w + 10) * 1, w, 255, 161, 0)\n    rect(10 + (w + 10) * 2, w, 253, 249, 0)\n    rect(10 + (w + 10) * 3, w, 0, 228, 48)\n    rect(10 + (w + 10) * 4, w, 0, 121, 241)\n    rect(10 + (w + 10) * 5, w, 200, 122, 255)\n    rect(10 + (w + 10) * 6, w, 255, 109, 194)\n    rect(10 + (w + 10) * 7, w, 102, 191, 255)\n    rect(10 + (w + 10) * 8, w, 0, 158, 47)\n    rect(10 + (w + 10) * 9, w, 255, 0, 255)\nend\n\nfunc update():\nend\n\nfunc main():\nend\n"
+      "code": "// simple jik cart for null0\n//\n// Jik has no u8/f32/uint, no pointer types and no string type, so it cannot\n// name null0's Color (four bytes) or pass a char*. The pattern is a small C\n// wrapper in an @embed block that builds those and calls through - see\n// carts/jik/null0.jik for the full list of declarations to copy from.\n//\n// That's why the text lives in C here: `text: *char` and `text: string` are\n// both rejected by the jik parser, so the literal can't cross the boundary.\n\n@embed{C_END}\n#include \"null0.h\"\n\nstatic void jik_clear(int r, int g, int b, int a) {\n    Color c = { (unsigned char)r, (unsigned char)g, (unsigned char)b, (unsigned char)a };\n    clear(c);\n}\nstatic void jik_draw_circ(int cx, int cy, int rad, int r, int g, int b, int a) {\n    Color c = { (unsigned char)r, (unsigned char)g, (unsigned char)b, (unsigned char)a };\n    draw_circle(cx, cy, rad, c);\n}\nstatic void jik_draw_hello(int x, int y, int r, int g, int b, int a) {\n    Color c = { (unsigned char)r, (unsigned char)g, (unsigned char)b, (unsigned char)a };\n    draw_text(FONT_DEFAULT, \"hello from Jik\", x, y, c);\n}\nC_END\n\nextern func jik_clear as clear(r: int, g: int, b: int, a: int) -> void\nextern func jik_draw_circ as draw_circle(cx: int, cy: int, rad: int, r: int, g: int, b: int, a: int) -> void\nextern func jik_draw_hello as draw_hello(x: int, y: int, r: int, g: int, b: int, a: int) -> void\n\nfunc load():\n    clear(0, 121, 241, 255)\n    draw_circle(100, 100, 50, 230, 41, 55, 255)\n    draw_hello(170, 92, 255, 255, 255, 255)\nend\n\n// jik needs a main, even though null0 never calls it\nfunc main():\nend\n"
     },
     "wat": {
       "path": "carts/wat/simple/main.wat",
-      "code": "(module\n  ;; null0 imports (see null0.wat for the full list)\n  (import \"null0\" \"clear\" (func $clear (param i32)))\n  (import \"null0\" \"draw_circle\" (func $draw_circle (param i32 i32 i32 i32)))\n\n  (memory (export \"memory\") 1)\n\n  ;; Color is a pointer to 4 bytes (r, g, b, a) in your memory, not a packed\n  ;; scalar - see null0.wat for the full list of predefined color constants\n  (data (i32.const 65536) \"\\00\\79\\f1\\ff\") ;; BLUE = rgba(0, 121, 241, 255)\n  (global $blue i32 (i32.const 65536))\n  (data (i32.const 65540) \"\\e6\\29\\37\\ff\") ;; RED = rgba(230, 41, 55, 255)\n  (global $red i32 (i32.const 65540))\n\n  ;; called on load\n  (func (export \"load\")\n    (call $clear (global.get $blue))\n    (call $draw_circle\n      (i32.const 100) (i32.const 100) (i32.const 50)\n      (global.get $red)))\n\n  ;; called on every frame\n  (func (export \"update\"))\n\n  ;; other callbacks you can implement:\n  ;; (func (export \"unload\"))\n  ;; (func (export \"buttonUp\") (param i32 i32))\n  ;; (func (export \"buttonDown\") (param i32 i32))\n  ;; (func (export \"keyUp\") (param i32))\n  ;; (func (export \"keyDown\") (param i32))\n  ;; (func (export \"mouseDown\") (param i32))\n  ;; (func (export \"mouseUp\") (param i32))\n  ;; (func (export \"mouseMoved\") (param f32 f32))\n)\n"
+      "code": "(module\n  ;; every language's `simple` cart draws exactly this - see carts/wat/null0.wat\n  ;; for the full import list\n  (import \"null0\" \"clear\" (func $clear (param i32)))\n  (import \"null0\" \"draw_circle\" (func $draw_circle (param i32 i32 i32 i32)))\n  (import \"null0\" \"draw_text\" (func $draw_text (param i32 i32 i32 i32 i32)))\n\n  ;; two pages: the data below sits at 65536, which is one page in - with 1\n  ;; page the module fails to instantiate (\"data segment is out of bounds\").\n  ;; exported because the host reads Color and string pointers out of it.\n  (memory (export \"memory\") 2)\n\n  (data (i32.const 65536) \"\\00\\79\\f1\\ff\") ;; BLUE = rgba(0, 121, 241, 255)\n  (global $blue i32 (i32.const 65536))\n  (data (i32.const 65540) \"\\e6\\29\\37\\ff\") ;; RED = rgba(230, 41, 55, 255)\n  (global $red i32 (i32.const 65540))\n  (data (i32.const 65544) \"\\ff\\ff\\ff\\ff\") ;; WHITE = rgba(255, 255, 255, 255)\n  (global $white i32 (i32.const 65544))\n\n  ;; \"hello from WAT\", null-terminated\n  (data (i32.const 65548) \"\\68\\65\\6c\\6c\\6f\\20\\66\\72\\6f\\6d\\20\\57\\41\\54\\00\")\n  (global $text i32 (i32.const 65548))\n\n  (func (export \"load\")\n    (call $clear (global.get $blue))\n    (call $draw_circle\n      (i32.const 100) (i32.const 100) (i32.const 50)\n      (global.get $red))\n    (call $draw_text\n      (i32.const 0)            ;; FONT_DEFAULT\n      (global.get $text)\n      (i32.const 170) (i32.const 92)\n      (global.get $white)))\n\n  (func (export \"update\"))\n)\n"
     },
     "walt": {
       "path": "carts/walt/simple/main.walt",
-      "code": "// simple walt cart for null0 (see null0.walt for the full bindings)\n//\n// Color is a pointer to 4 bytes (r, g, b, a) in memory, not a packed\n// scalar - these constants are addresses that _null0_init_colors()\n// populates at startup.\n\nconst memory: Memory = { initial: 1 };\n\nconst BLUE: i32 = 65536; // rgba(0, 121, 241, 255)\nconst RED: i32 = 65540; // rgba(230, 41, 55, 255)\n\ntype Clear = (i32) => void;\ntype DrawCircle = (i32, i32, i32, i32) => void;\nimport { clear: Clear, draw_circle: DrawCircle } from 'null0';\n\n// called on load\nexport function load(): void {\n  i32.store8(65536, 0);\n  i32.store8(65537, 121);\n  i32.store8(65538, 241);\n  i32.store8(65539, 255);\n  i32.store8(65540, 230);\n  i32.store8(65541, 41);\n  i32.store8(65542, 55);\n  i32.store8(65543, 255);\n  clear(BLUE);\n  draw_circle(100, 100, 50, RED);\n}\n\n// called on every frame\nexport function update(): void {}\n\n// other callbacks you can implement:\n// export function unload(): void {}\n// export function buttonUp(button: i32, player: i32): void {}\n// export function buttonDown(button: i32, player: i32): void {}\n// export function keyUp(key: i32): void {}\n// export function keyDown(key: i32): void {}\n// export function mouseDown(button: i32): void {}\n// export function mouseUp(button: i32): void {}\n// export function mouseMoved(x: f32, y: f32): void {}\n"
+      "code": "// simple walt cart for null0 (see null0.walt for the full bindings)\n//\n// Color is a pointer to 4 bytes (r, g, b, a) in memory, and a string is a\n// pointer to null-terminated bytes - neither is a packed scalar, so both are\n// written into memory below and passed as addresses.\n\n// two pages because everything above lives at 65536, one page in; exported\n// because the host reads those pointers out of cart.memory\nexport const memory: Memory = { initial: 2 };\n\nconst BLUE: i32 = 65536;  // rgba(0, 121, 241, 255)\nconst RED: i32 = 65540;   // rgba(230, 41, 55, 255)\nconst WHITE: i32 = 65544; // rgba(255, 255, 255, 255)\nconst TEXT: i32 = 65548;  // \"hello from Walt\"\n\ntype Clear = (i32) => void;\ntype DrawCircle = (i32, i32, i32, i32) => void;\ntype DrawText = (i32, i32, i32, i32, i32) => void;\nimport { clear: Clear, draw_circle: DrawCircle, draw_text: DrawText } from 'null0';\n\n// called on load\nexport function load(): void {\n  // walt has no data segments, so the bytes go in at runtime. these stores\n  // must be inline in a function body - wrapping them in their own function\n  // triggers a walt-compiler codegen bug (invalid bytecode)\n  i32.store8(65536, 0);\n  i32.store8(65537, 121);\n  i32.store8(65538, 241);\n  i32.store8(65539, 255);\n  i32.store8(65540, 230);\n  i32.store8(65541, 41);\n  i32.store8(65542, 55);\n  i32.store8(65543, 255);\n  i32.store8(65544, 255);\n  i32.store8(65545, 255);\n  i32.store8(65546, 255);\n  i32.store8(65547, 255);\n  i32.store8(65548 + 0, 104);\n  i32.store8(65548 + 1, 101);\n  i32.store8(65548 + 2, 108);\n  i32.store8(65548 + 3, 108);\n  i32.store8(65548 + 4, 111);\n  i32.store8(65548 + 5, 32);\n  i32.store8(65548 + 6, 102);\n  i32.store8(65548 + 7, 114);\n  i32.store8(65548 + 8, 111);\n  i32.store8(65548 + 9, 109);\n  i32.store8(65548 + 10, 32);\n  i32.store8(65548 + 11, 87);\n  i32.store8(65548 + 12, 97);\n  i32.store8(65548 + 13, 108);\n  i32.store8(65548 + 14, 116);\n  i32.store8(65548 + 15, 0);\n\n  clear(BLUE);\n  draw_circle(100, 100, 50, RED);\n  draw_text(0, TEXT, 170, 92, WHITE);\n}\n\n// called on every frame\nexport function update(): void {}\n"
     },
     "js": {
       "path": "carts/js/simple/main.js",
-      "code": "export function load() {\n  clear(BLUE)\n  draw_circle(100, 100, 50, RED)\n}\n\n// callbacks (optional - implement as needed)\n\n// export function update() {}\n// export function unload() {}\n// export function buttonUp(button, player) {}\n// export function buttonDown(button, player) {}\n// export function keyUp(key) {}\n// export function keyDown(key) {}\n// export function mouseDown(button) {}\n// export function mouseUp(button) {}\n// export function mouseMoved(x, y) {}\n"
+      "code": "// the null0 API is available as plain globals - nothing to import. drop\n// null0.d.ts next to this file for editor completion.\n\nexport function load () {\n  clear(BLUE)\n  draw_circle(100, 100, 50, RED)\n  draw_text(FONT_DEFAULT, 'hello from JavaScript', 170, 92, WHITE)\n}\n\n// other callbacks you can export:\n//\n//   export function update () {}\n//   export function unload () {}\n//   export function buttonDown (button, player) {}\n"
+    },
+    "bureau": {
+      "path": "carts/bureau/simple/main.tsx",
+      "code": "// the UI is React, with Bureau's components: https://bureau.tubatuba.net/library.html\n//\n// the null0 API is available as plain globals - nothing to import. drop\n// null0.d.ts next to this file for editor completion.\nimport { useState } from 'react'\nimport { Box } from 'bureau/primitives'\nimport { BodyText, Button, Panel } from 'bureau/kit/Bureau.tsx'\nimport { render } from 'bureau/kit/render.ts'\n\n// the game reads this every frame, the UI changes it when you press something\nconst ball = { x: 320, y: 300, speed: 2, direction: 1 }\n\nfunction Controls() {\n  const [speed, setSpeed] = useState(ball.speed)\n\n  const change = (by: number) => {\n    ball.speed = Math.max(0, speed + by)\n    setSpeed(ball.speed)\n  }\n\n  return (\n    <Box direction='column' align='start' padding={16}>\n      <Panel>\n        <Box direction='column' gap={8} padding={12}>\n          <BodyText>{`hello from React, speed ${speed}`}</BodyText>\n          <Box direction='row' gap={8}>\n            <Button id='slower' onPress={() => change(-1)}>\n              Slower\n            </Button>\n            <Button id='faster' onPress={() => change(1)}>\n              Faster\n            </Button>\n          </Box>\n        </Box>\n      </Panel>\n    </Box>\n  )\n}\n\nrender(<Controls />)\n\n// draw your game here, every frame. the UI goes on top of it.\nexport function update() {\n  clear(DARKBLUE)\n  ball.x += ball.speed * ball.direction\n  if (ball.x > 590 || ball.x < 50) {\n    ball.direction *= -1\n  }\n  draw_circle(ball.x, ball.y, 50, RED)\n}\n\n// other callbacks you can export:\n//\n//   export function load () {}\n//   export function unload () {}\n//   export function buttonDown (button, player) {}\n//   export function keyDown (key) {}\n"
     },
     "python": {
       "path": "carts/python/simple/main.py",
-      "code": "# simple python cart for null0 (interpreted, via RustPython)\n#\n# the null0 API is available as plain globals - no import needed, same as\n# the JS carts. structs (Color/Vector/Rectangle/Dimensions/SfxParams) are\n# plain dicts, e.g. {'r':.., 'g':.., 'b':.., 'a':..}\n\ncounter = 0\n\n\ndef load():\n    print('python cart says \"hi\"')\n    print('Press buttons to see reaction.')\n    print('Press SPACE to see text on screen.')\n\n\ndef buttonDown(button, player):\n    print('buttonDown:', button, player)\n\n\ndef update():\n    global counter\n    counter += 1\n    clear(BLUE)\n    draw_rectangle(10, 10, 100, 50, RED)\n    if key_down(KEY_SPACE):\n        draw_text(FONT_DEFAULT, 'Space pressed!', 50, 50, WHITE)\n\n# other callbacks you can implement:\n# def unload(): pass\n# def buttonUp(button, player): pass\n# def keyUp(key): pass\n# def keyDown(key): pass\n# def mouseDown(button): pass\n# def mouseUp(button): pass\n# def mouseMoved(x, y): pass\n"
+      "code": "# the null0 API is available as plain globals - nothing to import at runtime.\n# drop null0.pyi next to this file and open with the type-checking-only import\n# below for editor completion (it never runs, and this RustPython has no\n# `typing` module to import from).\n\nTYPE_CHECKING = False\n\nif TYPE_CHECKING:\n    from null0 import *\n\n\ndef load():\n    clear(BLUE)\n    draw_circle(100, 100, 50, RED)\n    draw_text(FONT_DEFAULT, 'hello from Python', 170, 92, WHITE)\n\n\n# other callbacks you can define:\n#\n#   def update(): pass\n#   def unload(): pass\n#   def buttonDown(button, player): pass\n"
     },
     "lua": {
       "path": "carts/lua/simple/main.lua",
-      "code": "-- simple lua cart for null0 (interpreted, via GopherLua)\n--\n-- the null0 API is available as plain globals - no require() needed, same as\n-- the JS carts. structs (Color/Vector/Rectangle/Dimensions/SfxParams) are\n-- plain tables, e.g. {r = 0, g = 121, b = 241, a = 255}\n--\n-- null0.lua (in carts/lua) has definitions for every function & constant, so\n-- any LuaLS-based editor can complete them for you.\n\nlocal counter = 0\n\nfunction load()\n  print('lua cart says \"hi\"')\n  print('Press buttons to see reaction.')\n  print('Press SPACE to see text on screen.')\nend\n\nfunction buttonDown(button, player)\n  print('buttonDown:', button, player)\nend\n\nfunction update()\n  counter = counter + 1\n  clear(BLUE)\n  draw_rectangle(10, 10, 100, 50, RED)\n  if key_down(KEY_SPACE) then\n    draw_text(FONT_DEFAULT, 'Space pressed!', 50, 50, WHITE)\n  end\nend\n\n-- other callbacks you can implement:\n-- function unload() end\n-- function buttonUp(button, player) end\n-- function keyUp(key) end\n-- function keyDown(key) end\n-- function mouseDown(button) end\n-- function mouseUp(button) end\n-- function mouseMoved(x, y) end\n"
+      "code": "-- the null0 API is available as plain globals - no require() needed.\n-- null0.lua (in carts/lua) has LuaLS definitions for editor completion.\n\nfunction load()\n  clear(BLUE)\n  draw_circle(100, 100, 50, RED)\n  draw_text(FONT_DEFAULT, 'hello from Lua', 170, 92, WHITE)\nend\n\n-- other callbacks you can implement:\n--\n--   function update() end\n--   function unload() end\n--   function buttonDown(button, player) end\n"
     },
     "wren": {
       "path": "carts/wren/simple/main.wren",
-      "code": "// simple wren cart for null0 (interpreted)\n//\n// the null0 API lives on the Null0 class, and structs (Color/Vector/\n// Rectangle/Dimensions/SfxParams) are classes - see null0.wren for the\n// whole list. callbacks are module-level Fn variables.\n\nimport \"null0\" for Null0, BLUE, RED, WHITE, KEY_SPACE, FONT_DEFAULT\n\nvar counter = 0\n\nvar load = Fn.new {\n  System.print(\"wren cart says \\\"hi\\\"\")\n  System.print(\"Press buttons to see reaction.\")\n  System.print(\"Press SPACE to see text on screen.\")\n}\n\nvar buttonDown = Fn.new { |button, player|\n  System.print(\"buttonDown: %(button) %(player)\")\n}\n\nvar update = Fn.new {\n  counter = counter + 1\n  Null0.clear(BLUE)\n  Null0.draw_rectangle(10, 10, 100, 50, RED)\n  if (Null0.key_down(KEY_SPACE)) {\n    Null0.draw_text(FONT_DEFAULT, \"Space pressed!\", 50, 50, WHITE)\n  }\n}\n\n// other callbacks you can implement:\n// var unload = Fn.new {}\n// var buttonUp = Fn.new { |button, player| }\n// var keyUp = Fn.new { |key| }\n// var keyDown = Fn.new { |key| }\n// var mouseDown = Fn.new { |button| }\n// var mouseUp = Fn.new { |button| }\n// var mouseMoved = Fn.new { |x, y| }\n"
+      "code": "import \"null0\" for Null0, BLUE, RED, WHITE, FONT_DEFAULT\n\nvar load = Fn.new {\n  Null0.clear(BLUE)\n  Null0.draw_circle(100, 100, 50, RED)\n  Null0.draw_text(FONT_DEFAULT, \"hello from Wren\", 170, 92, WHITE)\n}\n\n// other callbacks you can define:\n//\n//   var update = Fn.new {}\n//   var buttonDown = Fn.new { |button, player| }\n"
     },
     "cyber": {
       "path": "carts/cyber/simple/main.cy",
-      "code": "use null0\n\nfn load():\n    null0.clear(null0.BLUE)\n    null0.draw_circle(100, 100, 50, null0.RED)\n\n-- callbacks (optional - implement as needed)\n\n-- fn update():\n--     pass\n\n-- fn unload():\n--     pass\n\n-- fn buttonUp(button int, player int):\n--     pass\n\n-- fn buttonDown(button int, player int):\n--     pass\n\n-- fn keyUp(key int):\n--     pass\n\n-- fn keyDown(key int):\n--     pass\n\n-- fn mouseDown(button int):\n--     pass\n\n-- fn mouseUp(button int):\n--     pass\n\n-- fn mouseMoved(x float, y float):\n--     pass\n"
+      "code": "use null0\n\nfn load():\n    null0.clear(null0.BLUE)\n    null0.draw_circle(100, 100, 50, null0.RED)\n    null0.draw_text(null0.FONT_DEFAULT, 'hello from Cyber', 170, 92, null0.WHITE)\n\n-- callbacks (optional - implement as needed)\n--\n--   fn update():\n--       pass\n"
     }
   }
 }
