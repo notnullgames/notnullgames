@@ -2,7 +2,7 @@
 // command, the notes, the signatures - comes from the engine's api.json.
 //
 // Keep these short and honest: what the language feels like, and who should
-// reach for it.
+// reach for it. `related` links to another language's page, under the intro.
 
 export default {
   c: {
@@ -79,7 +79,15 @@ export default {
   },
   js: {
     emoji: '😃',
-    blurb: 'JavaScript is the quickest way to try an idea. Your cart ships a QuickJS interpreter inside it, so it is a bigger file than a compiled cart - you are trading size for not having to install anything.'
+    blurb: 'JavaScript is the quickest way to try an idea. Your cart ships a QuickJS interpreter inside it, so it is a bigger file than a compiled cart - you are trading size for not having to install anything.',
+    related: { lang: 'bureau', text: 'Want menus, buttons and text fields? React (Bureau) carts are JavaScript carts with a UI kit built in.' }
+  },
+  bureau: {
+    emoji: '⚛️',
+    // it has no QuickJS std/os, unlike js
+    noWasi: true,
+    blurb: 'Write your UI in React and TSX, with ready-made windows, buttons and text fields from Bureau, and draw your game underneath it. It is a JavaScript cart with a UI kit built in, so the file is about twice the size.',
+    related: { lang: 'js', text: 'The null0 API works the same as in a JavaScript cart, which is the smaller choice if you do not need the UI.' }
   },
   python: {
     emoji: '🐍',

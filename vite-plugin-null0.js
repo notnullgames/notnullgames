@@ -1,7 +1,7 @@
 // Pulls null0's own generated API data in at build time.
 //
 // The engine generates webroot/api.json (every function, type, constant, and
-// each of the 23 languages' real declaration for all of them) and publishes it
+// each of the 24 languages' real declaration for all of them) and publishes it
 // to github-pages along with the built carts. Rather than keep a hand-copied
 // snapshot of any of that in this repo - which is exactly how the old api.mdx
 // ended up a year out of date - the site fetches it while building.
